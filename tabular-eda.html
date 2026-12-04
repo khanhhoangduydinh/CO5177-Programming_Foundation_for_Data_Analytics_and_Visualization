@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/eda.css?v=3">
+    <link rel="stylesheet" href="assets/css/eda.css?v=7">
     <link rel="stylesheet" href="assets/css/i18n.css">
   </head>
   <body>
@@ -332,31 +332,315 @@
         </figure>
       </section>
 
+      <section class="eda-section" id="outliers">
+        <div class="section-heading compact">
+          <p class="kicker">10 — OUTLIER DETECTION (IQR METHOD)</p>
+        </div>
+        <div class="table-card outlier-card">
+          <table>
+            <thead><tr><th>Feature</th><th>Outlier Count</th><th>Percentage</th><th>Severity</th><th>Valid Range (IQR)</th></tr></thead>
+            <tbody>
+              <tr><td><code>koi_depth</code></td><td>1,798</td><td>19.54%</td><td><span class="severity critical">High</span></td><td>[-1,810.35, 3,443.65]</td></tr>
+              <tr><td><code>koi_model_snr</code></td><td>1,600</td><td>17.39%</td><td><span class="severity critical">High</span></td><td>[-87.00, 177.00]</td></tr>
+              <tr><td><code>koi_period</code></td><td>1,567</td><td>16.38%</td><td><span class="severity critical">High</span></td><td>[-54.24, 97.69]</td></tr>
+              <tr><td><code>koi_prad</code></td><td>1,469</td><td>15.97%</td><td><span class="severity critical">High</span></td><td>[-18.89, 35.22]</td></tr>
+              <tr><td><code>koi_insol</code></td><td>1,438</td><td>15.56%</td><td><span class="severity critical">High</span></td><td>[-1,255.06, 2,145.50]</td></tr>
+              <tr><td><code>koi_srad</code></td><td>985</td><td>10.71%</td><td><span class="severity critical">High</span></td><td>[0.05, 2.12]</td></tr>
+              <tr><td><code>koi_duration</code></td><td>869</td><td>9.09%</td><td><span class="severity critical">High</span></td><td>[-3.32, 12.03]</td></tr>
+              <tr><td><code>koi_slogg</code></td><td>663</td><td>7.21%</td><td><span class="severity critical">High</span></td><td>[3.73, 5.03]</td></tr>
+              <tr><td><code>koi_steff</code></td><td>552</td><td>6.00%</td><td><span class="severity critical">High</span></td><td>[4,107.00, 7,315.00]</td></tr>
+              <tr><td><code>koi_teq</code></td><td>411</td><td>4.47%</td><td><span class="severity moderate">Medium</span></td><td>[-721.00, 2,639.00]</td></tr>
+              <tr><td><code>koi_kepmag</code></td><td>156</td><td>1.63%</td><td><span class="severity low">Low</span></td><td>[10.62, 18.14]</td></tr>
+              <tr><td><code>koi_impact</code></td><td>82</td><td>0.89%</td><td><span class="severity low">Low</span></td><td>[-0.84, 1.93]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Computed on non-missing observations across all 12 numerical model inputs using the 1.5 × IQR rule ([Q1 − 1.5·IQR, Q3 + 1.5·IQR]). Severity thresholds: Low (&lt; 2%), Medium (2%–5%), High (&gt; 5%). Outliers are retained rather than deleted because extreme measurements can represent valid astronomical objects.</p>
+      </section>
+
       <section class="eda-section target-section" id="relationships">
         <div class="section-heading compact">
-          <p class="kicker">10 — TARGET RELATIONSHIPS</p>
+          <p class="kicker">11 — TARGET VS CATEGORICAL FEATURES</p>
         </div>
-        <div class="figure-grid two-figure">
-          <figure class="analysis-figure">
-            <div class="figure-label"><span>TARGET × RADIUS</span><i>FIG. 07</i></div>
-            <img src="reports/figures/07_target_vs_planet_radius.png" alt="Planet radius boxplots by KOI disposition" loading="lazy">
-            <figcaption>False positives cover a broader radius range, but substantial class overlap remains.</figcaption>
+        <figure class="analysis-figure stacked-bar-figure">
+          <div class="figure-label"><span>DISPOSITION BY TCE DELIVERY</span><i>MODEL INPUT</i></div>
+          <div class="stacked-chart-stage">
+            <p class="stacked-chart-title">Disposition by TCE Delivery Release</p>
+            <ul class="stacked-chart-legend" aria-label="Binary target legend">
+              <li><span class="target-legend-swatch swatch-fp" aria-hidden="true"></span><span>Non-planet signal</span></li>
+              <li><span class="target-legend-swatch swatch-confirmed" aria-hidden="true"></span><span>Confirmed planet</span></li>
+            </ul>
+            <svg class="stacked-chart-svg" viewBox="0 0 760 284" role="img" aria-label="Stacked percentage bar chart of binary KOI disposition by TCE delivery release">
+              <line class="grid-minor" x1="64" y1="204" x2="736" y2="204" />
+              <line class="grid-major" x1="64" y1="184" x2="736" y2="184" />
+              <line class="grid-minor" x1="64" y1="164" x2="736" y2="164" />
+              <line class="grid-major" x1="64" y1="144" x2="736" y2="144" />
+              <line class="grid-minor" x1="64" y1="124" x2="736" y2="124" />
+              <line class="grid-major" x1="64" y1="104" x2="736" y2="104" />
+              <line class="grid-minor" x1="64" y1="84" x2="736" y2="84" />
+              <line class="grid-major" x1="64" y1="64" x2="736" y2="64" />
+              <line class="grid-minor" x1="64" y1="44" x2="736" y2="44" />
+              <line class="grid-major" x1="64" y1="24" x2="736" y2="24" />
+              <line class="axis-line" x1="64" y1="24" x2="64" y2="224" />
+              <line class="axis-line" x1="64" y1="224" x2="736" y2="224" />
+              <text class="tick-label" x="56" y="228" text-anchor="end">0</text>
+              <text class="tick-label" x="56" y="188" text-anchor="end">20</text>
+              <text class="tick-label" x="56" y="148" text-anchor="end">40</text>
+              <text class="tick-label" x="56" y="108" text-anchor="end">60</text>
+              <text class="tick-label" x="56" y="68" text-anchor="end">80</text>
+              <text class="tick-label" x="56" y="28" text-anchor="end">100</text>
+              <text class="axis-title" x="18" y="124" text-anchor="middle" transform="rotate(-90 18 124)">Percentage (%)</text>
+              <text class="axis-title" x="400" y="274" text-anchor="middle">koi_tce_delivname</text>
+
+              <text class="bar-n" x="148" y="15" text-anchor="middle">n=6,677</text>
+              <rect class="bar-seg" x="105" y="105.80" width="86" height="118.20" fill="#d35b12"><title>q1_q17_dr25_tce — Non-planet signal: 3,946 (59.10%)</title></rect>
+              <rect class="bar-seg" x="105" y="24.00" width="86" height="81.80" fill="#173f4c"><title>q1_q17_dr25_tce — Confirmed planet: 2,731 (40.90%)</title></rect>
+              <text class="tick-label" x="148" y="246" text-anchor="middle">q1_q17_dr25_tce</text>
+
+              <text class="bar-n" x="316" y="15" text-anchor="middle">n=395</text>
+              <rect class="bar-seg" x="273" y="24.51" width="86" height="199.49" fill="#d35b12"><title>q1_q16_tce — Non-planet signal: 394 (99.75%)</title></rect>
+              <rect class="bar-seg" x="273" y="24.00" width="86" height="0.51" fill="#173f4c"><title>q1_q16_tce — Confirmed planet: 1 (0.25%)</title></rect>
+              <text class="tick-label" x="316" y="246" text-anchor="middle">q1_q16_tce</text>
+
+              <text class="bar-n" x="484" y="15" text-anchor="middle">n=286</text>
+              <rect class="bar-seg" x="441" y="31.69" width="86" height="192.31" fill="#d35b12"><title>Missing — Non-planet signal: 275 (96.15%)</title></rect>
+              <rect class="bar-seg" x="441" y="24.00" width="86" height="7.69" fill="#173f4c"><title>Missing — Confirmed planet: 11 (3.85%)</title></rect>
+              <text class="tick-label" x="484" y="246" text-anchor="middle">Missing</text>
+
+              <text class="bar-n" x="652" y="15" text-anchor="middle">n=229</text>
+              <rect class="bar-seg" x="609" y="28.37" width="86" height="195.63" fill="#d35b12"><title>q1_q17_dr24_tce — Non-planet signal: 224 (97.82%)</title></rect>
+              <rect class="bar-seg" x="609" y="24.00" width="86" height="4.37" fill="#173f4c"><title>q1_q17_dr24_tce — Confirmed planet: 5 (2.18%)</title></rect>
+              <text class="tick-label" x="652" y="246" text-anchor="middle">q1_q17_dr24_tce</text>
+            </svg>
+          </div>
+          <figcaption><b>Kept categorical model input (<code>koi_tce_delivname</code>).</b> Nearly all confirmed planets (2,731 of 2,748; 99.4%) appear in <code>q1_q17_dr25_tce</code>, while earlier deliveries and missing entries are 96.2%–99.7% non-planet signals.</figcaption>
+        </figure>
+
+        <div class="figure-grid two-figure stacked-bar-grid">
+          <figure class="analysis-figure stacked-bar-figure">
+            <div class="figure-label"><span>DISPOSITION BY NOT-TRANSIT-LIKE FLAG</span><i>LEAKAGE AUDIT</i></div>
+            <div class="stacked-chart-stage">
+              <p class="stacked-chart-title">Disposition by Not-Transit-Like Flag</p>
+              <ul class="stacked-chart-legend" aria-label="Binary target legend">
+                <li><span class="target-legend-swatch swatch-fp" aria-hidden="true"></span><span>Non-planet signal</span></li>
+                <li><span class="target-legend-swatch swatch-confirmed" aria-hidden="true"></span><span>Confirmed planet</span></li>
+              </ul>
+              <svg class="stacked-chart-svg" viewBox="0 0 500 284" role="img" aria-label="Stacked percentage bar chart of binary KOI disposition by koi_fpflag_nt">
+                <line class="grid-minor" x1="64" y1="204" x2="476" y2="204" />
+                <line class="grid-major" x1="64" y1="184" x2="476" y2="184" />
+                <line class="grid-minor" x1="64" y1="164" x2="476" y2="164" />
+                <line class="grid-major" x1="64" y1="144" x2="476" y2="144" />
+                <line class="grid-minor" x1="64" y1="124" x2="476" y2="124" />
+                <line class="grid-major" x1="64" y1="104" x2="476" y2="104" />
+                <line class="grid-minor" x1="64" y1="84" x2="476" y2="84" />
+                <line class="grid-major" x1="64" y1="64" x2="476" y2="64" />
+                <line class="grid-minor" x1="64" y1="44" x2="476" y2="44" />
+                <line class="grid-major" x1="64" y1="24" x2="476" y2="24" />
+                <line class="axis-line" x1="64" y1="24" x2="64" y2="224" />
+                <line class="axis-line" x1="64" y1="224" x2="476" y2="224" />
+                <text class="tick-label" x="56" y="228" text-anchor="end">0</text>
+                <text class="tick-label" x="56" y="188" text-anchor="end">20</text>
+                <text class="tick-label" x="56" y="148" text-anchor="end">40</text>
+                <text class="tick-label" x="56" y="108" text-anchor="end">60</text>
+                <text class="tick-label" x="56" y="68" text-anchor="end">80</text>
+                <text class="tick-label" x="56" y="28" text-anchor="end">100</text>
+                <text class="axis-title" x="18" y="124" text-anchor="middle" transform="rotate(-90 18 124)">Percentage (%)</text>
+                <text class="axis-title" x="270" y="274" text-anchor="middle">koi_fpflag_nt</text>
+
+                <text class="bar-n" x="167" y="15" text-anchor="middle">n=6,057</text>
+                <rect class="bar-seg" x="112" y="114.61" width="110" height="109.39" fill="#d35b12"><title>0 (Passed) — Non-planet signal: 3,313 (54.70%)</title></rect>
+                <rect class="bar-seg" x="112" y="24.00" width="110" height="90.61" fill="#173f4c"><title>0 (Passed) — Confirmed planet: 2,744 (45.30%)</title></rect>
+                <text class="tick-label" x="167" y="246" text-anchor="middle">0 (Passed)</text>
+
+                <text class="bar-n" x="373" y="15" text-anchor="middle">n=1,530</text>
+                <rect class="bar-seg" x="318" y="24.52" width="110" height="199.48" fill="#d35b12"><title>1 (Failed) — Non-planet signal: 1,526 (99.74%)</title></rect>
+                <rect class="bar-seg" x="318" y="24.00" width="110" height="0.52" fill="#173f4c"><title>1 (Failed) — Confirmed planet: 4 (0.26%)</title></rect>
+                <text class="tick-label" x="373" y="246" text-anchor="middle">1 (Failed)</text>
+              </svg>
+            </div>
+            <figcaption>When <code>koi_fpflag_nt</code> fails (1), 99.74% of rows are non-planet signals; excluded to prevent target leakage.</figcaption>
           </figure>
-          <figure class="analysis-figure">
-            <div class="figure-label"><span>TARGET × SIGNAL</span><i>FIG. 08</i></div>
-            <img src="reports/figures/08_target_vs_snr.png" alt="Signal-to-noise boxplots by KOI disposition" loading="lazy">
-            <figcaption>Signal strength helps separate classes, yet cannot determine disposition independently.</figcaption>
+
+          <figure class="analysis-figure stacked-bar-figure">
+            <div class="figure-label"><span>DISPOSITION BY STELLAR-ECLIPSE FLAG</span><i>LEAKAGE AUDIT</i></div>
+            <div class="stacked-chart-stage">
+              <p class="stacked-chart-title">Disposition by Stellar-Eclipse Flag</p>
+              <ul class="stacked-chart-legend" aria-label="Binary target legend">
+                <li><span class="target-legend-swatch swatch-fp" aria-hidden="true"></span><span>Non-planet signal</span></li>
+                <li><span class="target-legend-swatch swatch-confirmed" aria-hidden="true"></span><span>Confirmed planet</span></li>
+              </ul>
+              <svg class="stacked-chart-svg" viewBox="0 0 500 284" role="img" aria-label="Stacked percentage bar chart of binary KOI disposition by koi_fpflag_ss">
+                <line class="grid-minor" x1="64" y1="204" x2="476" y2="204" />
+                <line class="grid-major" x1="64" y1="184" x2="476" y2="184" />
+                <line class="grid-minor" x1="64" y1="164" x2="476" y2="164" />
+                <line class="grid-major" x1="64" y1="144" x2="476" y2="144" />
+                <line class="grid-minor" x1="64" y1="124" x2="476" y2="124" />
+                <line class="grid-major" x1="64" y1="104" x2="476" y2="104" />
+                <line class="grid-minor" x1="64" y1="84" x2="476" y2="84" />
+                <line class="grid-major" x1="64" y1="64" x2="476" y2="64" />
+                <line class="grid-minor" x1="64" y1="44" x2="476" y2="44" />
+                <line class="grid-major" x1="64" y1="24" x2="476" y2="24" />
+                <line class="axis-line" x1="64" y1="24" x2="64" y2="224" />
+                <line class="axis-line" x1="64" y1="224" x2="476" y2="224" />
+                <text class="tick-label" x="56" y="228" text-anchor="end">0</text>
+                <text class="tick-label" x="56" y="188" text-anchor="end">20</text>
+                <text class="tick-label" x="56" y="148" text-anchor="end">40</text>
+                <text class="tick-label" x="56" y="108" text-anchor="end">60</text>
+                <text class="tick-label" x="56" y="68" text-anchor="end">80</text>
+                <text class="tick-label" x="56" y="28" text-anchor="end">100</text>
+                <text class="axis-title" x="18" y="124" text-anchor="middle" transform="rotate(-90 18 124)">Percentage (%)</text>
+                <text class="axis-title" x="270" y="274" text-anchor="middle">koi_fpflag_ss</text>
+
+                <text class="bar-n" x="167" y="15" text-anchor="middle">n=5,363</text>
+                <rect class="bar-seg" x="112" y="125.96" width="110" height="98.04" fill="#d35b12"><title>0 (Passed) — Non-planet signal: 2,629 (49.02%)</title></rect>
+                <rect class="bar-seg" x="112" y="24.00" width="110" height="101.96" fill="#173f4c"><title>0 (Passed) — Confirmed planet: 2,734 (50.98%)</title></rect>
+                <text class="tick-label" x="167" y="246" text-anchor="middle">0 (Passed)</text>
+
+                <text class="bar-n" x="373" y="15" text-anchor="middle">n=2,224</text>
+                <rect class="bar-seg" x="318" y="25.26" width="110" height="198.74" fill="#d35b12"><title>1 (Failed) — Non-planet signal: 2,210 (99.37%)</title></rect>
+                <rect class="bar-seg" x="318" y="24.00" width="110" height="1.26" fill="#173f4c"><title>1 (Failed) — Confirmed planet: 14 (0.63%)</title></rect>
+                <text class="tick-label" x="373" y="246" text-anchor="middle">1 (Failed)</text>
+              </svg>
+            </div>
+            <figcaption>When <code>koi_fpflag_ss</code> fails (1), 99.37% of rows are non-planet signals; excluded to prevent target leakage.</figcaption>
+          </figure>
+
+          <figure class="analysis-figure stacked-bar-figure">
+            <div class="figure-label"><span>DISPOSITION BY CENTROID-OFFSET FLAG</span><i>LEAKAGE AUDIT</i></div>
+            <div class="stacked-chart-stage">
+              <p class="stacked-chart-title">Disposition by Centroid-Offset Flag</p>
+              <ul class="stacked-chart-legend" aria-label="Binary target legend">
+                <li><span class="target-legend-swatch swatch-fp" aria-hidden="true"></span><span>Non-planet signal</span></li>
+                <li><span class="target-legend-swatch swatch-confirmed" aria-hidden="true"></span><span>Confirmed planet</span></li>
+              </ul>
+              <svg class="stacked-chart-svg" viewBox="0 0 500 284" role="img" aria-label="Stacked percentage bar chart of binary KOI disposition by koi_fpflag_co">
+                <line class="grid-minor" x1="64" y1="204" x2="476" y2="204" />
+                <line class="grid-major" x1="64" y1="184" x2="476" y2="184" />
+                <line class="grid-minor" x1="64" y1="164" x2="476" y2="164" />
+                <line class="grid-major" x1="64" y1="144" x2="476" y2="144" />
+                <line class="grid-minor" x1="64" y1="124" x2="476" y2="124" />
+                <line class="grid-major" x1="64" y1="104" x2="476" y2="104" />
+                <line class="grid-minor" x1="64" y1="84" x2="476" y2="84" />
+                <line class="grid-major" x1="64" y1="64" x2="476" y2="64" />
+                <line class="grid-minor" x1="64" y1="44" x2="476" y2="44" />
+                <line class="grid-major" x1="64" y1="24" x2="476" y2="24" />
+                <line class="axis-line" x1="64" y1="24" x2="64" y2="224" />
+                <line class="axis-line" x1="64" y1="224" x2="476" y2="224" />
+                <text class="tick-label" x="56" y="228" text-anchor="end">0</text>
+                <text class="tick-label" x="56" y="188" text-anchor="end">20</text>
+                <text class="tick-label" x="56" y="148" text-anchor="end">40</text>
+                <text class="tick-label" x="56" y="108" text-anchor="end">60</text>
+                <text class="tick-label" x="56" y="68" text-anchor="end">80</text>
+                <text class="tick-label" x="56" y="28" text-anchor="end">100</text>
+                <text class="axis-title" x="18" y="124" text-anchor="middle" transform="rotate(-90 18 124)">Percentage (%)</text>
+                <text class="axis-title" x="270" y="274" text-anchor="middle">koi_fpflag_co</text>
+
+                <text class="bar-n" x="167" y="15" text-anchor="middle">n=5,698</text>
+                <rect class="bar-seg" x="112" y="120.45" width="110" height="103.55" fill="#d35b12"><title>0 (Passed) — Non-planet signal: 2,950 (51.77%)</title></rect>
+                <rect class="bar-seg" x="112" y="24.00" width="110" height="96.45" fill="#173f4c"><title>0 (Passed) — Confirmed planet: 2,748 (48.23%)</title></rect>
+                <text class="tick-label" x="167" y="246" text-anchor="middle">0 (Passed)</text>
+
+                <text class="bar-n" x="373" y="15" text-anchor="middle">n=1,889</text>
+                <rect class="bar-seg" x="318" y="24.00" width="110" height="200.00" fill="#d35b12"><title>1 (Failed) — Non-planet signal: 1,889 (100.00%)</title></rect>
+                <text class="tick-label" x="373" y="246" text-anchor="middle">1 (Failed)</text>
+              </svg>
+            </div>
+            <figcaption>When <code>koi_fpflag_co</code> fails (1), 100.00% of rows are non-planet signals; excluded to prevent target leakage.</figcaption>
+          </figure>
+
+          <figure class="analysis-figure stacked-bar-figure">
+            <div class="figure-label"><span>DISPOSITION BY EPHEMERIS-MATCH FLAG</span><i>LEAKAGE AUDIT</i></div>
+            <div class="stacked-chart-stage">
+              <p class="stacked-chart-title">Disposition by Ephemeris-Match Flag</p>
+              <ul class="stacked-chart-legend" aria-label="Binary target legend">
+                <li><span class="target-legend-swatch swatch-fp" aria-hidden="true"></span><span>Non-planet signal</span></li>
+                <li><span class="target-legend-swatch swatch-confirmed" aria-hidden="true"></span><span>Confirmed planet</span></li>
+              </ul>
+              <svg class="stacked-chart-svg" viewBox="0 0 500 284" role="img" aria-label="Stacked percentage bar chart of binary KOI disposition by koi_fpflag_ec">
+                <line class="grid-minor" x1="64" y1="204" x2="476" y2="204" />
+                <line class="grid-major" x1="64" y1="184" x2="476" y2="184" />
+                <line class="grid-minor" x1="64" y1="164" x2="476" y2="164" />
+                <line class="grid-major" x1="64" y1="144" x2="476" y2="144" />
+                <line class="grid-minor" x1="64" y1="124" x2="476" y2="124" />
+                <line class="grid-major" x1="64" y1="104" x2="476" y2="104" />
+                <line class="grid-minor" x1="64" y1="84" x2="476" y2="84" />
+                <line class="grid-major" x1="64" y1="64" x2="476" y2="64" />
+                <line class="grid-minor" x1="64" y1="44" x2="476" y2="44" />
+                <line class="grid-major" x1="64" y1="24" x2="476" y2="24" />
+                <line class="axis-line" x1="64" y1="24" x2="64" y2="224" />
+                <line class="axis-line" x1="64" y1="224" x2="476" y2="224" />
+                <text class="tick-label" x="56" y="228" text-anchor="end">0</text>
+                <text class="tick-label" x="56" y="188" text-anchor="end">20</text>
+                <text class="tick-label" x="56" y="148" text-anchor="end">40</text>
+                <text class="tick-label" x="56" y="108" text-anchor="end">60</text>
+                <text class="tick-label" x="56" y="68" text-anchor="end">80</text>
+                <text class="tick-label" x="56" y="28" text-anchor="end">100</text>
+                <text class="axis-title" x="18" y="124" text-anchor="middle" transform="rotate(-90 18 124)">Percentage (%)</text>
+                <text class="axis-title" x="270" y="274" text-anchor="middle">koi_fpflag_ec</text>
+
+                <text class="bar-n" x="167" y="15" text-anchor="middle">n=6,439</text>
+                <rect class="bar-seg" x="112" y="109.35" width="110" height="114.65" fill="#d35b12"><title>0 (Passed) — Non-planet signal: 3,691 (57.32%)</title></rect>
+                <rect class="bar-seg" x="112" y="24.00" width="110" height="85.35" fill="#173f4c"><title>0 (Passed) — Confirmed planet: 2,748 (42.68%)</title></rect>
+                <text class="tick-label" x="167" y="246" text-anchor="middle">0 (Passed)</text>
+
+                <text class="bar-n" x="373" y="15" text-anchor="middle">n=1,148</text>
+                <rect class="bar-seg" x="318" y="24.00" width="110" height="200.00" fill="#d35b12"><title>1 (Failed) — Non-planet signal: 1,148 (100.00%)</title></rect>
+                <text class="tick-label" x="373" y="246" text-anchor="middle">1 (Failed)</text>
+              </svg>
+            </div>
+            <figcaption>When <code>koi_fpflag_ec</code> fails (1), 100.00% of rows are non-planet signals; excluded to prevent target leakage.</figcaption>
           </figure>
         </div>
+
         <aside class="insight-panel yellow-panel">
           <span class="panel-label">INTERPRETATION</span>
-          <p>Radius and signal-to-noise differ across the three EDA labels, but their distributions overlap. The two-class model comparison is reported separately below. These associations support prediction; they do not establish planetary causality.</p>
+          <p>Evaluated across the 7,587 binary modeling rows (excluding CANDIDATE). Only <code>koi_tce_delivname</code> is retained as a categorical model input. All four <code>koi_fpflag_*</code> vetting flags almost deterministically separate failed signals (99.4%–100.0% non-planet) and are intentionally excluded from training because they encode catalogue vetting decisions rather than raw physical measurements.</p>
         </aside>
+      </section>
+
+      <section class="eda-section" id="class-samples">
+        <div class="section-heading compact">
+          <p class="kicker">12 — SAMPLE DATA ROWS</p>
+        </div>
+        <div class="class-sample-stack">
+          <div class="class-sample-card">
+            <div class="class-sample-head"><span>Samples for:</span><span class="class-chip false-positive">Non-planet signal</span><code>FALSE POSITIVE</code></div>
+            <div class="table-card class-sample-table">
+              <table>
+                <thead>
+                  <tr><th>koi_period</th><th>koi_impact</th><th>koi_duration</th><th>koi_depth</th><th>koi_prad</th><th>koi_teq</th><th>koi_insol</th><th>koi_model_snr</th><th>koi_steff</th><th>koi_slogg</th><th>koi_srad</th><th>koi_kepmag</th><th>koi_tce_delivname</th><th>koi_disposition</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1.737</td><td>1.276</td><td>2.406</td><td>8,079.2</td><td>33.46</td><td>1,395</td><td>891.96</td><td>505.6</td><td>5,805</td><td>4.564</td><td>0.791</td><td>15.597</td><td>q1_q17_dr25_tce</td><td><span class="class-chip false-positive">FALSE POSITIVE</span></td></tr>
+                  <tr><td>7.362</td><td>1.169</td><td>5.022</td><td>233.7</td><td>39.21</td><td>1,342</td><td>767.22</td><td>47.7</td><td>6,227</td><td>3.986</td><td>1.958</td><td>12.660</td><td>q1_q17_dr25_tce</td><td><span class="class-chip false-positive">FALSE POSITIVE</span></td></tr>
+                  <tr><td>11.521</td><td>2.483</td><td>3.640</td><td>17,984.3</td><td>150.51</td><td>753</td><td>75.88</td><td>622.1</td><td>5,795</td><td>4.554</td><td>0.848</td><td>15.472</td><td>q1_q17_dr25_tce</td><td><span class="class-chip false-positive">FALSE POSITIVE</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="class-sample-card confirmed-card">
+            <div class="class-sample-head"><span>Samples for:</span><span class="class-chip confirmed">Confirmed planet</span><code>CONFIRMED</code></div>
+            <div class="table-card class-sample-table">
+              <table>
+                <thead>
+                  <tr><th>koi_period</th><th>koi_impact</th><th>koi_duration</th><th>koi_depth</th><th>koi_prad</th><th>koi_teq</th><th>koi_insol</th><th>koi_model_snr</th><th>koi_steff</th><th>koi_slogg</th><th>koi_srad</th><th>koi_kepmag</th><th>koi_tce_delivname</th><th>koi_disposition</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>9.488</td><td>0.146</td><td>2.958</td><td>615.8</td><td>2.26</td><td>793</td><td>93.59</td><td>35.8</td><td>5,455</td><td>4.467</td><td>0.927</td><td>15.347</td><td>q1_q17_dr25_tce</td><td><span class="class-chip confirmed">CONFIRMED</span></td></tr>
+                  <tr><td>54.418</td><td>0.586</td><td>4.507</td><td>874.8</td><td>2.83</td><td>443</td><td>9.11</td><td>25.8</td><td>5,455</td><td>4.467</td><td>0.927</td><td>15.347</td><td>q1_q17_dr25_tce</td><td><span class="class-chip confirmed">CONFIRMED</span></td></tr>
+                  <tr><td>2.526</td><td>0.701</td><td>1.655</td><td>603.3</td><td>2.75</td><td>1,406</td><td>926.16</td><td>40.9</td><td>6,031</td><td>4.438</td><td>1.046</td><td>15.509</td><td>q1_q17_dr25_tce</td><td><span class="class-chip confirmed">CONFIRMED</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="table-note">First three observations of each binary class from the KOI dataset across all 13 model inputs and the target column. Compared with confirmed planets, these false-positive examples show much larger estimated radii (33–151 Earth radii) and higher impact parameters (&gt; 1.1).</p>
       </section>
 
       <section class="eda-section preprocessing-section">
         <div class="section-heading compact">
-          <p class="kicker">11 — PREPROCESSING</p>
+          <p class="kicker">13 — PREPROCESSING</p>
         </div>
         <p>Binary modeling uses 7,587 labeled rows: 5,274 train, 1,152 validation and 1,161 test. The grouped split keeps each host star in one subset. These binary metrics are not directly comparable with the former three-class results.</p>
         <div class="pipeline-strip" aria-label="Preprocessing pipeline">
@@ -378,7 +662,7 @@
 
       <section class="eda-section" id="models">
         <div class="section-heading compact">
-          <p class="kicker">12 — MODEL COMPARISON</p>
+          <p class="kicker">14 — MODEL COMPARISON</p>
         </div>
         <div class="model-score-grid">
           <article><span>VALIDATION MACRO F1</span><strong>.929</strong><small>Balanced Random Forest</small></article>
@@ -407,18 +691,43 @@
 
       <section class="eda-section insights-section" id="insights">
         <div class="insight-card">
-          <p class="kicker">13 — KEY INSIGHTS</p>
+          <p class="kicker">15 — KEY INSIGHTS</p>
           <div class="insight-columns">
-            <ul>
-              <li>The KOI catalogue satisfies every tabular-data constraint in the assignment.</li>
-              <li>Grouped splitting prevents the same host star from leaking across evaluation sets.</li>
-              <li>The binary Random Forest raises validation macro F1 from 0.837 to 0.929.</li>
-            </ul>
-            <ul>
-              <li>CANDIDATE rows remain visible in EDA but are excluded from binary training and evaluation.</li>
-              <li>Model importance describes predictive utility, not physical causality.</li>
-              <li>Predictions support review priorities; they do not establish planetary confirmation.</li>
-            </ul>
+            <div class="insight-group">
+              <h3 class="insight-group-title">DATASET CHARACTERISTICS</h3>
+              <ul>
+                <li>Dataset contains <b>9,564 catalogue objects</b> across 30 columns; binary modeling uses <b>7,587 rows</b> and 13 inputs (12 numerical, 1 categorical) after excluding 1,977 <code>CANDIDATE</code> rows.</li>
+                <li><span class="insight-badge warn">Imbalance</span>Binary target is imbalanced: <code>FALSE POSITIVE</code> (63.78%, 4,839) vs <code>CONFIRMED</code> (36.22%, 2,748) — ratio <b>1.76:1</b>.</li>
+                <li><span class="insight-badge warn">Missing</span>Found <b>13,878 missing cells</b> across 18 columns (11 of 13 model inputs have ≤ 3.80% missing; 3,572 cells in model inputs):
+                  <ul class="insight-sublist">
+                    <li><code>kepler_name</code>: 6,816 missing (71.27%) and <code>koi_score</code>: 1,510 (15.79%) — excluded as leakage</li>
+                    <li>Physical model group (<code>koi_depth</code>, <code>koi_prad</code>, <code>koi_teq</code>, <code>koi_steff</code>, etc.): 363 missing (3.80% each)</li>
+                    <li><code>koi_tce_delivname</code>: 346 missing (3.62%); <code>koi_insol</code>: 321 (3.36%)</li>
+                  </ul>
+                </li>
+                <li><span class="insight-badge tip">Action</span>Use training-only median imputation for numerical inputs and most-frequent imputation for <code>koi_tce_delivname</code>.</li>
+                <li><span class="insight-badge warn">Outliers</span>Detected <b>11,590 IQR outlier values</b> across all 12 numerical model inputs (9 features exceed 5%):
+                  <ul class="insight-sublist">
+                    <li><code>koi_depth</code>: 1,798 outliers (19.54%)</li>
+                    <li><code>koi_model_snr</code>: 1,600 outliers (17.39%)</li>
+                    <li><code>koi_period</code>: 1,567 outliers (16.38%)</li>
+                  </ul>
+                </li>
+                <li><span class="insight-badge tip">Action</span>Retain rare astronomical extremes rather than deleting rows; use RobustScaler and tree-based models to limit outlier sensitivity.</li>
+                <li><span class="insight-badge warn">Correlation</span>Found <b>5 high Spearman correlations</b> (|r| > 0.7): <code>koi_teq</code>–<code>koi_insol</code> (+1.00), <code>koi_slogg</code>–<code>koi_srad</code> (−0.98), <code>koi_period</code>–<code>koi_teq</code> (−0.90), <code>koi_period</code>–<code>koi_insol</code> (−0.90), and <code>koi_depth</code>–<code>koi_prad</code> (+0.80).</li>
+              </ul>
+            </div>
+            <div class="insight-group">
+              <h3 class="insight-group-title">LEAKAGE, SPLIT &amp; MODELING</h3>
+              <ul>
+                <li>Target vs categorical analysis confirms all four <code>koi_fpflag_*</code> flags isolate non-planet signals at <b>99.4%–100.0%</b> when triggered and must remain excluded as target leakage.</li>
+                <li><code>koi_tce_delivname</code> is the only categorical feature kept for modeling: 99.4% of confirmed planets (2,731 of 2,748) belong to <code>q1_q17_dr25_tce</code>.</li>
+                <li>Host-star <code>GroupShuffleSplit</code> (by <code>kepid</code>) keeps every star in a single subset across train (5,274), validation (1,152), and test (1,161).</li>
+                <li>Balanced Random Forest lifts validation macro F1 from <b>0.837 to 0.929</b> (+0.092) and reaches <b>0.923 accuracy / 0.919 macro F1</b> on unseen host stars.</li>
+                <li>Top test-set permutation importance features are <code>koi_prad</code>, <code>koi_period</code>, and <code>koi_impact</code>, though importance is shared across correlated physical measurements.</li>
+                <li>Predictions support follow-up review prioritization; they do not establish physical planetary confirmation.</li>
+              </ul>
+            </div>
           </div>
           <div class="insight-actions">
             <a class="report-link" href="https://colab.research.google.com/github/khanhhoangduydinh/CO5177-Programming_Foundation_for_Data_Analytics_and_Visualization/blob/main/notebooks/tabular_koi_eda.ipynb" target="_blank" rel="noreferrer">Run the notebook in Colab ↗</a>

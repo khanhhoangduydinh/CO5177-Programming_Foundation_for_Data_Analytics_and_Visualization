@@ -289,9 +289,48 @@ h1 em, h2 em { color: var(--orange); font-family: Georgia, serif; font-weight: 4
 .target-summary-card tbody tr:nth-child(even) { background: rgba(216,233,226,.28); }
 .target-summary-card td:nth-child(2), .target-summary-card td:nth-child(3) { font-family: var(--mono); color: var(--deep); }
 .target-summary-card .class-cell { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.outlier-card { margin-top: 0; }
+.outlier-card table { min-width: 720px; }
+.outlier-card th { color: rgba(255,255,255,.82); background: var(--ink); }
+.outlier-card tbody tr:nth-child(even) { background: rgba(216,233,226,.28); }
+.outlier-card td:nth-child(2), .outlier-card td:nth-child(3), .outlier-card td:nth-child(5) { font-family: var(--mono); color: var(--deep); white-space: nowrap; }
+.stacked-bar-grid { margin-top: 22px; }
+.stacked-chart-stage { margin: 18px 0 15px; padding: 24px 20px 18px; background: var(--white); border-radius: 9px; }
+.stacked-chart-title { margin: 0 0 12px; color: var(--ink); font-size: 16px; font-weight: 700; text-align: left; }
+.stacked-chart-legend { list-style: none; margin: 0 0 14px; padding: 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px; }
+.stacked-chart-legend li { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.stacked-chart-svg { width: 100%; height: auto; display: block; }
+.stacked-chart-svg .grid-major { stroke: rgba(23, 63, 76, 0.14); stroke-width: 1; }
+.stacked-chart-svg .grid-minor { stroke: rgba(23, 63, 76, 0.06); stroke-width: 1; }
+.stacked-chart-svg .axis-line { stroke: rgba(23, 63, 76, 0.24); stroke-width: 1; }
+.stacked-chart-svg .tick-label { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+.stacked-chart-svg .axis-title { fill: var(--ink); font-family: var(--sans); font-size: 12px; font-weight: 600; }
+.stacked-chart-svg .bar-n { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+.stacked-chart-svg .bar-seg { transition: opacity .16s ease; }
+.stacked-chart-svg .bar-seg:hover { opacity: .88; }
+.class-sample-stack { display: grid; gap: 22px; }
+.class-sample-card { padding: 20px; border: 1px solid var(--line); border-left: 4px solid var(--orange); background: rgba(255,255,255,.78); border-radius: 17px; box-shadow: 0 14px 35px rgba(14,44,54,.06); min-width: 0; }
+.class-sample-card.confirmed-card { border-left-color: var(--ink); }
+.class-sample-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; color: var(--ink); font-size: var(--text-small); font-weight: 700; }
+.class-sample-table { box-shadow: none; border-radius: 12px; }
+.class-sample-table table { min-width: 1320px; white-space: nowrap; }
+.class-sample-table th { color: rgba(255,255,255,.85); background: var(--ink); text-transform: none; letter-spacing: .02em; font-size: 12px; }
+.class-sample-table tbody tr:nth-child(even) { background: rgba(216,233,226,.28); }
+.class-sample-table td { font-family: var(--mono); font-size: 13px; color: var(--deep); font-weight: 400; }
+.class-sample-table td:first-child { color: var(--deep); font-weight: 400; }
+.insight-group { min-width: 0; }
+.insight-group-title { margin: 0 0 14px; color: var(--mint); font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.insight-card code { color: var(--yellow); }
+.insight-card b { color: var(--white); font-weight: 700; }
+.insight-sublist { margin: 6px 0 2px; padding-left: 18px; display: grid; gap: 4px; font-size: var(--text-small); color: rgba(255,255,255,.68); list-style-type: circle; }
+.insight-badge { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 99px; font-family: var(--mono); font-size: 11px; font-weight: 600; vertical-align: 1px; }
+.insight-badge.warn { color: #3d2800; background: var(--yellow); }
+.insight-badge.tip { color: var(--ink); background: var(--mint); }
 
 @media (max-width: 600px) {
   .target-donut-stage { padding: 24px 16px; }
   .target-donut-layout { gap: 22px; }
   .target-donut-svg { width: 200px; height: 200px; }
+  .stacked-chart-stage { padding: 16px 12px 14px; }
+  .class-sample-card { padding: 14px; }
 }
