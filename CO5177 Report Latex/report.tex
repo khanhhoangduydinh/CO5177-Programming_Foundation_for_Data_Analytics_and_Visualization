@@ -225,7 +225,23 @@ Target classes & 3 \\
 \label{fig:koi-target}
 \end{figure}
 
-The full-data EDA contains 4,839 FALSE POSITIVE objects, 2,748 CONFIRMED objects, and 1,977 CANDIDATE objects. CANDIDATE remains visible in these descriptive plots but is removed before the binary train, validation, and test split. The retained two-class data are also imbalanced, so accuracy, balanced accuracy, and macro F1 are reported.
+The full-data EDA contains 4,839 FALSE POSITIVE objects, 2,748 CONFIRMED objects, and 1,977 CANDIDATE objects. CANDIDATE remains visible in these descriptive plots but is removed before the binary train, validation, and test split. The retained two-class data are also imbalanced (ratio 1.76:1), so accuracy, balanced accuracy, and macro F1 are reported. Table~\ref{tab:koi-binary-target} summarizes the exact binary target breakdown on the 7,587 retained modeling objects.
+
+\begin{table}[H]
+\centering
+\caption{Binary target distribution after excluding CANDIDATE rows.}
+\label{tab:koi-binary-target}
+\begin{tabular}{llrr}
+\toprule
+\textbf{Class label} & \textbf{Raw value} & \textbf{Count} & \textbf{Percentage} \\
+\midrule
+Non-planet signal & \texttt{FALSE POSITIVE} & 4,839 & 63.78\% \\
+Confirmed planet & \texttt{CONFIRMED} & 2,748 & 36.22\% \\
+\midrule
+\textbf{Total (binary modeling)} & & \textbf{7,587} & \textbf{100.00\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Accuracy is the proportion of all correct predictions. It is easy to understand, but it can look high when a model mainly predicts the largest class. Balanced accuracy first calculates recall for each class and then averages those recalls, so a rare class has the same influence as a common class. Macro F1 also gives every class equal weight by averaging its F1 score. F1 combines precision, meaning that a predicted class is correct, and recall, meaning that the model finds the true objects in that class. Using all three numbers gives a more complete view than accuracy alone.
 
@@ -293,6 +309,44 @@ The numerical EDA also includes host-star effective temperature and the remainin
 \label{fig:koi-outliers}
 \end{figure}
 
+Table~\ref{tab:koi-iqr-outliers} reports exact outlier counts, percentages, severity levels, and valid 1.5 $\times$ IQR intervals across all 12 numerical model inputs (11,590 total outlier entries; 9 features exceed 5\%). Severity thresholds are defined as Low ($< 2\%$), Medium ($2\%$--$5\%$), and High ($> 5\%$).
+
+\begin{table}[H]
+\centering
+\caption{Outlier detection by the $1.5 \times \text{IQR}$ rule across all 12 numerical model inputs.}
+\label{tab:koi-iqr-outliers}
+\small
+\begin{tabular}{lrrll}
+\toprule
+\textbf{Feature} & \textbf{Outlier Count} & \textbf{Percentage} & \textbf{Severity} & \textbf{Valid Range (IQR)} \\
+\midrule
+\texttt{koi\_depth} & 1,798 & 19.54\% & High & $[-1,810.35,\; 3,443.65]$ \\
+\texttt{koi\_model\_snr} & 1,600 & 17.39\% & High & $[-87.00,\; 177.00]$ \\
+\texttt{koi\_period} & 1,567 & 16.38\% & High & $[-54.24,\; 97.69]$ \\
+\texttt{koi\_prad} & 1,469 & 15.97\% & High & $[-18.89,\; 35.22]$ \\
+\texttt{koi\_insol} & 1,438 & 15.56\% & High & $[-1,255.06,\; 2,145.50]$ \\
+\texttt{koi\_srad} & 985 & 10.71\% & High & $[0.05,\; 2.12]$ \\
+\texttt{koi\_duration} & 869 & 9.09\% & High & $[-3.32,\; 12.03]$ \\
+\texttt{koi\_slogg} & 663 & 7.21\% & High & $[3.73,\; 5.03]$ \\
+\texttt{koi\_steff} & 552 & 6.00\% & High & $[4,107.00,\; 7,315.00]$ \\
+\texttt{koi\_teq} & 411 & 4.47\% & Medium & $[-721.00,\; 2,639.00]$ \\
+\texttt{koi\_kepmag} & 156 & 1.63\% & Low & $[10.62,\; 18.14]$ \\
+\texttt{koi\_impact} & 82 & 0.89\% & Low & $[-0.84,\; 1.93]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Spearman Correlation Analysis}
+
+Spearman rank correlation captures monotonic relationships between numerical measurements without assuming normality or being dominated by extreme astronomical outliers. Figure~\ref{fig:koi-correlation} displays the correlation matrix across key KOI measurements. Five feature pairs among the 12 numerical model inputs exhibit strong rank correlation ($|r| > 0.7$): \texttt{koi\_teq}--\texttt{koi\_insol} ($+1.00$), \texttt{koi\_slogg}--\texttt{koi\_srad} ($-0.98$), \texttt{koi\_period}--\texttt{koi\_teq} ($-0.90$), \texttt{koi\_period}--\texttt{koi\_insol} ($-0.90$), and \texttt{koi\_depth}--\texttt{koi\_prad} ($+0.80$). Because related physical measurements share predictive information, tree-based feature importance rankings should be interpreted jointly rather than in isolation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{images/09_correlation_heatmap.png}
+\caption{Spearman rank correlation heatmap across important KOI numerical measurements.}
+\label{fig:koi-correlation}
+\end{figure}
+
 \subsubsection{Feature Distributions by KOI Disposition}
 
 The class distributions overlap in every single feature. Figure~\ref{fig:koi-snr} shows this for transit signal-to-noise ratio. A multivariable model is therefore needed.
@@ -313,6 +367,45 @@ The boxplots compare the median, central spread, and visible range of a feature 
 \caption{Class-conditional distributions for two useful features. The overlap prevents a rule based on one column.}
 \label{fig:koi-snr}
 \end{figure}
+
+\subsubsection{Target vs Categorical and Binary Features}
+
+Evaluating categorical and binary fields across the 7,587 binary modeling rows separates valid inputs from direct target leakage (Figure~\ref{fig:koi-target-categorical}). Among the kept categorical input \texttt{koi\_tce\_delivname}, \texttt{q1\_q17\_dr25\_tce} ($n=6{,}677$) accounts for 59.10\% non-planet and 40.90\% confirmed objects, containing 2,731 of the 2,748 confirmed planets (99.4\%). Earlier releases (\texttt{q1\_q16\_tce}: 99.75\% non-planet, $n=395$; \texttt{q1\_q17\_dr24\_tce}: 97.82\%, $n=229$) and \texttt{Missing} entries (96.15\%, $n=286$) are overwhelmingly non-planet signals.
+
+By contrast, when any of the four vetting flags fails (\texttt{1}), the signal is almost deterministically non-planet: 99.74\% for \texttt{koi\_fpflag\_nt} ($n=1{,}530$), 99.37\% for \texttt{koi\_fpflag\_ss} ($n=2{,}224$), 100.00\% for \texttt{koi\_fpflag\_co} ($n=1{,}889$), and 100.00\% for \texttt{koi\_fpflag\_ec} ($n=1{,}148$). These four flags are retained solely for leakage auditing and are excluded from model training.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/21_target_vs_categorical_features.png}
+\caption{Binary target share across \texttt{koi\_tce\_delivname} (kept input) and the four \texttt{koi\_fpflag\_*} vetting flags (excluded leakage).}
+\label{fig:koi-target-categorical}
+\end{figure}
+
+\subsubsection{Sample Data Rows by Binary Class}
+
+Table~\ref{tab:koi-class-samples} displays the first three rows of each binary class across all 13 model inputs and the target column. Compared with confirmed planets, these false-positive examples exhibit substantially larger estimated radii (33--151 versus 2.3--2.8 Earth radii) and higher impact parameters ($> 1.1$ versus $0.15$--$0.70$).
+
+\begin{table}[H]
+\centering
+\caption{First three sample rows per binary class across all 13 model inputs and \texttt{koi\_disposition}.}
+\label{tab:koi-class-samples}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\begin{tabular}{rrrrrrrrrrrrll}
+\toprule
+\textbf{\texttt{koi\_period}} & \textbf{\texttt{koi\_impact}} & \textbf{\texttt{koi\_duration}} & \textbf{\texttt{koi\_depth}} & \textbf{\texttt{koi\_prad}} & \textbf{\texttt{koi\_teq}} & \textbf{\texttt{koi\_insol}} & \textbf{\texttt{koi\_model\_snr}} & \textbf{\texttt{koi\_steff}} & \textbf{\texttt{koi\_slogg}} & \textbf{\texttt{koi\_srad}} & \textbf{\texttt{koi\_kepmag}} & \textbf{\texttt{koi\_tce\_delivname}} & \textbf{\texttt{koi\_disposition}} \\
+\midrule
+1.737 & 1.276 & 2.406 & 8,079.2 & 33.46 & 1,395 & 891.96 & 505.6 & 5,805 & 4.564 & 0.791 & 15.597 & \texttt{q1\_q17\_dr25\_tce} & \texttt{FALSE POSITIVE} \\
+7.362 & 1.169 & 5.022 & 233.7 & 39.21 & 1,342 & 767.22 & 47.7 & 6,227 & 3.986 & 1.958 & 12.660 & \texttt{q1\_q17\_dr25\_tce} & \texttt{FALSE POSITIVE} \\
+11.521 & 2.483 & 3.640 & 17,984.3 & 150.51 & 753 & 75.88 & 622.1 & 5,795 & 4.554 & 0.848 & 15.472 & \texttt{q1\_q17\_dr25\_tce} & \texttt{FALSE POSITIVE} \\
+\midrule
+9.488 & 0.146 & 2.958 & 615.8 & 2.26 & 793 & 93.59 & 35.8 & 5,455 & 4.467 & 0.927 & 15.347 & \texttt{q1\_q17\_dr25\_tce} & \texttt{CONFIRMED} \\
+54.418 & 0.586 & 4.507 & 874.8 & 2.83 & 443 & 9.11 & 25.8 & 5,455 & 4.467 & 0.927 & 15.347 & \texttt{q1\_q17\_dr25\_tce} & \texttt{CONFIRMED} \\
+2.526 & 0.701 & 1.655 & 603.3 & 2.75 & 1,406 & 926.16 & 40.9 & 6,031 & 4.438 & 1.046 & 15.509 & \texttt{q1\_q17\_dr25\_tce} & \texttt{CONFIRMED} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
 \subsection{Preprocessing and Evaluation Design}
 
@@ -416,6 +509,22 @@ The three strongest features in this binary model are estimated radius, orbital 
 
 The result is consistent with the earlier EDA: estimated planetary radius, orbital period, and transit geometry are informative to the two-class model. However, importance values should be interpreted carefully. Correlated measurements can share information, so one feature may look less important when another related feature is also present. The ranking is useful for explaining the trained classifier, not for replacing domain-specific astronomy analysis.
 \subsubsection{Key Findings and Limitations}
+
+\noindent\textbf{Dataset Characteristics.}
+\begin{itemize}[leftmargin=5mm]
+  \item \textbf{Scale and binary scope:} 9,564 catalogue objects across 30 columns; binary modeling uses 7,587 rows and 13 inputs (12 numerical, 1 categorical) after excluding 1,977 \texttt{CANDIDATE} rows.
+  \item \textbf{Imbalance:} \texttt{FALSE POSITIVE} (63.78\%, 4,839) versus \texttt{CONFIRMED} (36.22\%, 2,748), giving an imbalance ratio of 1.76:1.
+  \item \textbf{Missing values:} 13,878 missing cells across 18 columns (11 of 13 model inputs have $\le 3.80\%$ missingness, totaling 3,572 cells); handled via training-only median imputation (numerical) and mode imputation (\texttt{koi\_tce\_delivname}).
+  \item \textbf{Outliers:} 11,590 IQR outlier values across the 12 numerical inputs (led by \texttt{koi\_depth} at 19.54\%, \texttt{koi\_model\_snr} at 17.39\%, and \texttt{koi\_period} at 16.38\%); retained and mitigated using \texttt{RobustScaler} and tree-based splits.
+  \item \textbf{Correlations:} 5 high Spearman pairs ($|r| > 0.7$), notably \texttt{koi\_teq}--\texttt{koi\_insol} ($+1.00$), \texttt{koi\_slogg}--\texttt{koi\_srad} ($-0.98$), and \texttt{koi\_depth}--\texttt{koi\_prad} ($+0.80$).
+\end{itemize}
+
+\noindent\textbf{Leakage, Split, and Modeling.}
+\begin{itemize}[leftmargin=5mm]
+  \item All four \texttt{koi\_fpflag\_*} flags isolate non-planet signals at 99.4\%--100.0\% when triggered and are excluded as target leakage; 99.4\% of confirmed planets belong to \texttt{q1\_q17\_dr25\_tce}.
+  \item Host-star \texttt{GroupShuffleSplit} on \texttt{kepid} keeps each star in one subset across train (5,274), validation (1,152), and test (1,161).
+  \item Balanced Random Forest raises validation macro F1 from 0.837 to 0.929 ($+0.092$) and reaches 0.923 accuracy and 0.919 macro F1 on unseen host stars, led by \texttt{koi\_prad}, \texttt{koi\_period}, and \texttt{koi\_impact}.
+\end{itemize}
 
 \begin{importantbox}
 \textbf{Tabular conclusion.} The dataset contains missing values, class imbalance, skewness, and outliers. The Random Forest is better than the linear baseline on the validation split. However, it is a catalogue classifier, not a system that can confirm a planet. Scientific confirmation still needs physical validation and follow-up observations.
@@ -672,7 +781,7 @@ The analysis framework is therefore simple but explicit. First, inspect the targ
 
 \subsection{Summary of Final Results}
 
-The final results are summarized below. Accuracy counts all correct predictions. Balanced accuracy checks whether every class is recognized fairly. Macro F1 balances precision and recall for each class before averaging them. For this reason, macro F1 is the most useful single comparison measure in this report, especially for the imbalanced toxicity task, the binary KOI task, and the 10-class image task.
+The final results are summarized below. Accuracy counts all correct predictions. Balanced accuracy checks whether every class is recognized fairly. Macro F1 balances precision and recall for each class before averaging them. For this reason, macro F1 is the most useful single comparison measure in this report, especially for the imbalanced toxicity task, the binary KOI task, and the 6-class image task.
 
 \begin{table}[H]
 \centering
@@ -694,7 +803,7 @@ Intel Image Classification & Pretrained features + Logistic & 0.914 & 0.916 & 0.
 
 \subsection{Limitations and Future Work}
 
-The code is deliberately compact and beginner-friendly. This makes the workflow easier to reproduce, but it also creates clear limits. The KOI model uses a fixed set of catalogue variables and a simple group split; it cannot replace scientific confirmation from physical follow-up observations. The text model has no sentence-level understanding of sarcasm, conversation history, or implied meaning. Its predictions should be treated as model suggestions, not final moderation decisions. The Intel scene model observes only image pixels after resizing to 150 by 150. It can confuse visually related scene categories (such as glacier and mountain, or street and buildings) and cannot replace human ground truth.
+The code is deliberately compact and beginner-friendly. This makes the workflow easier to reproduce, but it also creates clear limits. The KOI model uses a fixed set of catalogue variables and a simple group split; it cannot replace scientific confirmation from physical follow-up observations. The text model has no sentence-level understanding of sarcasm, conversation history, or implied meaning. Its predictions should be treated as model suggestions, not final moderation decisions. The Intel scene model observes only image pixels after resizing from 150 by 150 to 224 by 224. It can confuse visually related scene categories (such as glacier and mountain, or street and buildings) and cannot replace human ground truth.
 
 Future work may add carefully designed KOI features, compare different group-aware resampling seeds, or calibrate predicted probabilities. For text, later experiments may incorporate Vietnamese word segmentation into model inputs, evaluate a pretrained Vietnamese language model, or review important error groups manually. For images, later work may carefully fine-tune more MobileNetV3 layers, test additional valid augmentations, or review ambiguous scene error groups. Each improvement would need to repeat the same leakage checks and keep the test split independent. These are possible next experiments, not results claimed by the current report.
 
