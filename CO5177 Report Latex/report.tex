@@ -603,6 +603,73 @@ Topic balance does not mean that toxicity is equally distributed across topics. 
 
 The comment-length histogram in Figure~\ref{fig:text-eda}(b) counts whitespace-separated units after the notebook's simple text cleaning, grouped by toxicity label; it is not a character-count plot or a Vietnamese word-segmentation result. Across all 10,000 comments, this measure has mean 29.7, median 20, and maximum 422 units. Long comments are retained, and TF-IDF accepts comments of different lengths.
 
+\subsubsection{Category Balance, Stop Words, Length Distributions, and Vocabulary Richness}
+
+Across the full 10,000-comment dataset before stopword removal, raw whitespace-separated lengths exhibit a strongly right-skewed distribution: minimum 1 word, median 20 words, mean 29.4 words, standard deviation 31.4 words, 95th percentile 83 words, and maximum 342 words (peak bin 10--19 words with 2,942 comments, or 29.4\%). Character counts follow the same skew: 56.3\% of comments fall under 100 characters, with median 87, mean 128.6, 99th percentile 700, and maximum 1,494 characters. Average raw length varies noticeably by topic, ranging from 22.3 words in \texttt{KhoaHoc} to 43.3 words in \texttt{GiaoDuc} (Figure~\ref{fig:text-cat-dist} and Table~\ref{tab:victsd-topic-vocab}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{images/text_11_category_distribution.png}
+\caption{ViCTSD category distribution (1,000 comments per topic; 10.0\% each) and average raw comment length by topic.}
+\label{fig:text-cat-dist}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{images/text_13_word_char_distributions.png}
+\caption{Raw word-count distribution (10-word bins) and character-count distribution (50-character bins) across all 10,000 ViCTSD comments (Min = 1, Median = 20, Std Dev = 31.4, Max = 342 words).}
+\label{fig:text-word-char}
+\end{figure}
+
+An illustrative 76-word Vietnamese stopword list accounts for 89,086 occurrences (30.5\%) out of 291,685 raw alphabetic tokens, led by \textit{có} (4,360), \textit{là} (4,072), and \textit{không} (3,524) (Figure~\ref{fig:text-stopwords}). Because removing negation terms such as \textit{không}, \textit{chưa}, or \textit{đừng} can invert toxicity polarity, this stopword list is used exclusively for exploratory vocabulary analysis and is not removed in the TF-IDF classifier pipeline.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{images/text_12_stopwords_top20.png}
+\caption{Top 20 Vietnamese stop words across all 10,000 raw comments (89,086 occurrences; 30.5\% of all alphabetic tokens; EDA only).}
+\label{fig:text-stopwords}
+\end{figure}
+
+Removing the 76 illustrative stopwords leaves 202,599 content tokens across the 10 topics (Table~\ref{tab:victsd-topic-vocab} and Figure~\ref{fig:text-vocab-richness}). \texttt{TheThao} achieves the broadest unique content vocabulary (2,763 unique tokens), \texttt{GiaoDuc} carries the largest total content volume (29,313 content words; 2,493 unique), whereas \texttt{SucKhoe} (1,929) and \texttt{PhapLuat} (1,958) stay most lexically concentrated. Per-topic keyword inspection (tokens of at least two letters, Figure~\ref{fig:text-top-keywords}) confirms distinct domain lexicons across categories, such as \textit{học} (1,095) in \texttt{GiaoDuc}, \textit{xe} (974) in \texttt{OtoXemay}, \textit{trump} (381) in \texttt{TheGioi}, \textit{mua} (333) in \texttt{KinhDoanh}, \textit{thủ} (204) in \texttt{TheThao}, and \textit{đường} (195) in \texttt{ThoiSu}.
+
+\begin{table}[H]
+\centering
+\caption{Per-topic comment counts, average raw words, and content vocabulary richness (stopwords removed) across all 10,000 ViCTSD comments.}
+\label{tab:victsd-topic-vocab}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Category} & \textbf{Comments} & \textbf{Share} & \textbf{Avg Raw Words} & \textbf{Content Words} & \textbf{Unique Words} \\
+\midrule
+GiaiTri   & 1,000 & 10.0\% & 26.2 & 17,795 & 2,447 \\
+GiaoDuc   & 1,000 & 10.0\% & 43.3 & 29,313 & 2,493 \\
+KhoaHoc   & 1,000 & 10.0\% & 22.3 & 15,872 & 2,477 \\
+KinhDoanh & 1,000 & 10.0\% & 37.8 & 25,601 & 2,467 \\
+OtoXemay  & 1,000 & 10.0\% & 32.4 & 22,545 & 2,342 \\
+PhapLuat  & 1,000 & 10.0\% & 24.0 & 16,508 & 1,958 \\
+SucKhoe   & 1,000 & 10.0\% & 24.6 & 17,176 & 1,929 \\
+TheGioi   & 1,000 & 10.0\% & 23.1 & 16,076 & 2,035 \\
+TheThao   & 1,000 & 10.0\% & 32.0 & 21,596 & 2,763 \\
+ThoiSu    & 1,000 & 10.0\% & 28.3 & 20,117 & 2,462 \\
+\midrule
+\textbf{Total / Mean} & \textbf{10,000} & \textbf{100.0\%} & \textbf{29.4} & \textbf{202,599} & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{images/text_14_vocab_richness_by_topic.png}
+\caption{Unique content word counts by ViCTSD topic after excluding the 76 illustrative stopwords.}
+\label{fig:text-vocab-richness}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{images/text_15_top_words_by_topic.png}
+\caption{Top 10 meaningful keywords (tokens of at least 2 letters, stopwords removed) per ViCTSD topic.}
+\label{fig:text-top-keywords}
+\end{figure}
+
 \subsubsection{Vietnamese Word-Count Distribution}
 
 Whitespace units do not necessarily correspond to Vietnamese words: one word can contain several syllables separated by spaces. A separate descriptive analysis segments the raw comments with PyVi 0.1.1 \cite{pyvi}. Each returned token containing at least one letter or digit counts as one segmented word; punctuation-only tokens and standalone emoji are excluded. This automatic segmentation is approximate, especially for informal spelling, slang, and mixed-language text, and is used only for EDA, not to train or select the reported models.
@@ -672,6 +739,17 @@ The vectorizers are fitted on training comments only. Terms that appear in valid
 \end{figure}
 
 Logistic Regression learns one coefficient for each TF-IDF feature. A feature with a higher positive coefficient pushes a comment towards the toxic class; a feature with a higher negative coefficient pushes it towards the non-toxic class. Figure~\ref{fig:text-ngrams} shows selected high-weight words and phrases. They must not be read as a fixed list of banned or safe expressions. The meaning of a phrase depends on its surrounding words, and a simple linear model sees only the features available in its input vector.
+
+\subsubsection{TF-IDF Topic Similarity and Interpretation Guide}
+
+To inspect lexical overlap across domains in the TF-IDF space, each topic is represented by its mean training TF-IDF vector and compared via pairwise cosine similarity (Figure~\ref{fig:text-topic-sim}). Off-diagonal similarities span 0.29 to 0.62: pairs sharing general everyday news vocabulary such as \texttt{KhoaHoc}--\texttt{ThoiSu} (0.62), \texttt{PhapLuat}--\texttt{SucKhoe} (0.61), and \texttt{SucKhoe}--\texttt{ThoiSu} (0.60) sit in the high-similarity band (0.45--0.80, higher potential confusion), whereas \texttt{OtoXemay}--\texttt{TheGioi} (0.29) and \texttt{OtoXemay}--\texttt{TheThao} (0.34) sit in the moderate-to-low range (0.15--0.45) and are easiest to separate lexically.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{images/text_16_topic_similarity_heatmap.png}
+\caption{Pairwise cosine similarity of mean training TF-IDF vectors across the 10 ViCTSD topics (main diagonal = 1.00 from top-left to bottom-right; diverging teal-to-terracotta scale aligned with the tabular correlation heatmap).}
+\label{fig:text-topic-sim}
+\end{figure}
 
 \subsection{Toxicity Model Comparison}
 
