@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/eda.css">
+    <link rel="stylesheet" href="assets/css/eda.css?v=3">
     <link rel="stylesheet" href="assets/css/i18n.css">
   </head>
   <body>
@@ -285,9 +285,45 @@
         </aside>
       </section>
 
+      <section class="eda-section" id="target-distribution">
+        <div class="section-heading compact">
+          <p class="kicker">08 — TARGET VARIABLE DISTRIBUTION</p>
+        </div>
+        <figure class="analysis-figure full-figure target-donut-figure">
+          <div class="figure-label"><span>TARGET VARIABLE DISTRIBUTION</span><i>DONUT · 2 CLASSES</i></div>
+          <div class="target-donut-stage">
+            <p class="target-donut-title">KOI Disposition Distribution</p>
+            <div class="target-donut-layout">
+              <svg class="target-donut-svg" viewBox="0 0 240 240" role="img" aria-label="Donut chart of binary KOI target variable distribution: 63.78% Non-planet signal, 36.22% Confirmed planet">
+                <path d="M 120.00 16.00 A 104 104 0 1 1 40.79 187.39 L 78.87 154.99 A 54 54 0 1 0 120.00 66.00 Z" fill="#d35b12">
+                  <title>Non-planet signal (FALSE POSITIVE): 4,839 (63.78%)</title>
+                </path>
+                <path d="M 40.79 187.39 A 104 104 0 0 1 120.00 16.00 L 120.00 66.00 A 54 54 0 0 0 78.87 154.99 Z" fill="#173f4c">
+                  <title>Confirmed planet (CONFIRMED): 2,748 (36.22%)</title>
+                </path>
+              </svg>
+              <ul class="target-donut-legend" aria-label="Target class legend">
+                <li><span class="target-legend-swatch swatch-fp" aria-hidden="true"></span><span>Non-planet signal</span></li>
+                <li><span class="target-legend-swatch swatch-confirmed" aria-hidden="true"></span><span>Confirmed planet</span></li>
+              </ul>
+            </div>
+          </div>
+          <figcaption><b>Binary target variable: <code>koi_disposition</code> (7,587 objects).</b> Non-planet signals account for 63.78% and confirmed planets for 36.22% after excluding the 1,977 <code>CANDIDATE</code> rows without binary ground truth. Because the two classes are imbalanced, balanced accuracy and macro F1 are reported alongside accuracy.</figcaption>
+        </figure>
+        <div class="table-card target-summary-card">
+          <table>
+            <thead><tr><th>Class</th><th>Count</th><th>Percentage</th></tr></thead>
+            <tbody>
+              <tr><td><span class="class-cell"><span class="class-chip false-positive">Non-planet signal</span><code>FALSE POSITIVE</code></span></td><td>4,839</td><td>63.78%</td></tr>
+              <tr><td><span class="class-cell"><span class="class-chip confirmed">Confirmed planet</span><code>CONFIRMED</code></span></td><td>2,748</td><td>36.22%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="eda-section" id="correlation">
         <div class="section-heading compact">
-          <p class="kicker">08 — CORRELATION ANALYSIS</p>
+          <p class="kicker">09 — CORRELATION ANALYSIS</p>
         </div>
         <figure class="analysis-figure correlation-figure">
           <div class="figure-label"><span>SPEARMAN CORRELATION</span><i>FIG. 09</i></div>
@@ -298,7 +334,7 @@
 
       <section class="eda-section target-section" id="relationships">
         <div class="section-heading compact">
-          <p class="kicker">09 — TARGET RELATIONSHIPS</p>
+          <p class="kicker">10 — TARGET RELATIONSHIPS</p>
         </div>
         <div class="figure-grid two-figure">
           <figure class="analysis-figure">
@@ -320,7 +356,7 @@
 
       <section class="eda-section preprocessing-section">
         <div class="section-heading compact">
-          <p class="kicker">10 — PREPROCESSING</p>
+          <p class="kicker">11 — PREPROCESSING</p>
         </div>
         <p>Binary modeling uses 7,587 labeled rows: 5,274 train, 1,152 validation and 1,161 test. The grouped split keeps each host star in one subset. These binary metrics are not directly comparable with the former three-class results.</p>
         <div class="pipeline-strip" aria-label="Preprocessing pipeline">
@@ -342,7 +378,7 @@
 
       <section class="eda-section" id="models">
         <div class="section-heading compact">
-          <p class="kicker">11 — MODEL COMPARISON</p>
+          <p class="kicker">12 — MODEL COMPARISON</p>
         </div>
         <div class="model-score-grid">
           <article><span>VALIDATION MACRO F1</span><strong>.929</strong><small>Balanced Random Forest</small></article>
@@ -371,7 +407,7 @@
 
       <section class="eda-section insights-section" id="insights">
         <div class="insight-card">
-          <p class="kicker">12 — KEY INSIGHTS</p>
+          <p class="kicker">13 — KEY INSIGHTS</p>
           <div class="insight-columns">
             <ul>
               <li>The KOI catalogue satisfies every tabular-data constraint in the assignment.</li>
