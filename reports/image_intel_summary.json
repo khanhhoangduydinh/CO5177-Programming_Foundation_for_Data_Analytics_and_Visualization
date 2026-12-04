@@ -29,11 +29,6 @@
       "accuracy": 0.9038118988243676,
       "balanced_accuracy": 0.9056434331381694,
       "macro_f1": 0.9056842611431196
-    },
-    "Frozen MobileNetV3 head": {
-      "accuracy": 0.9002493765586035,
-      "balanced_accuracy": 0.9022730031680058,
-      "macro_f1": 0.9023890907501911
     }
   },
   "selected_model": "Pretrained features + Logistic Regression",

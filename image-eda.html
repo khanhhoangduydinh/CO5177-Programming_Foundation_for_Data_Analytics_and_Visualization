@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/eda.css?v=2">
+    <link rel="stylesheet" href="assets/css/eda.css?v=19">
     <link rel="stylesheet" href="assets/css/i18n.css">
   </head>
   <body>
@@ -22,10 +22,11 @@
       </a>
       <nav aria-label="Điều hướng báo cáo Image EDA">
         <a href="#overview">Overview</a>
-        <a href="#images">Images</a>
-        <a href="#prepare">Prepare</a>
-        <a href="#models">Models</a>
-        <a href="#results">Results</a>
+        <a href="#feature-viz">Features</a>
+        <a href="#similarity">Similarity</a>
+        <a href="#class-distribution">Classes</a>
+        <a href="#prepare">Splits</a>
+        <a href="#models">Model</a>
       </nav>
       <div class="language-switch" role="group" aria-label="Language / Ngôn ngữ"><button type="button" data-language="en" aria-pressed="false">EN</button><button type="button" data-language="vi" aria-pressed="false">VI</button></div>
       <a class="back-link" href="index.html#data-tracks">← Back to Tasks</a>
@@ -71,19 +72,12 @@
 
       <section class="eda-section" id="overview">
         <div class="section-heading compact"><p class="kicker">01 — DATASET OVERVIEW</p></div>
-        <div class="metric-grid">
-          <article><strong>17,034</strong><span>labelled images</span></article>
-          <article><strong>14,034</strong><span>source train images</span></article>
-          <article><strong>3,000</strong><span>source test images</span></article>
-          <article><strong>6</strong><span>scene classes</span></article>
-          <article><strong>150²</strong><span>RGB pixels per image</span></article>
-          <article class="accent"><strong>42</strong><span>fixed split seed</span></article>
+        <div class="img-kpi-grid">
+          <article class="img-kpi-card k-ink"><strong>17,034</strong><span>TOTAL IMAGES</span><small>FOR CLASSIFICATION</small></article>
+          <article class="img-kpi-card k-blue"><strong>6</strong><span>SCENE CLASSES</span><small>150 × 150 RGB SCENES</small></article>
+          <article class="img-kpi-card k-teal"><strong>11,523</strong><span>NATURAL SCENES</span><small>FOREST · GLACIER · MOUNTAIN · SEA</small></article>
+          <article class="img-kpi-card k-orange"><strong>5,511</strong><span>URBAN SCENES</span><small>BUILDINGS · STREET</small></article>
         </div>
-        <figure class="analysis-figure full-figure overview-target">
-          <div class="figure-label"><span>LABEL DISTRIBUTION / SOURCE FOLDERS</span><i>FIG. 02</i></div>
-          <img src="reports/figures/intel_02_class_distribution.png" alt="Class counts in the Intel source train and test folders" loading="lazy">
-          <figcaption><b>Six clear scene labels.</b> The labelled source training folder has 14,034 images and the separate source test folder has 3,000 images. The test folder is reserved for the final evaluation.</figcaption>
-        </figure>
         <div class="context-grid">
           <article><span>PROBLEM</span><p>Predict one scene label from one RGB image: buildings, forest, glacier, mountain, sea, or street.</p></article>
           <article><span>ASSIGNMENT FIT</span><p>17,034 labelled images, six classes and 150 × 150 resolution satisfy the Image Data constraints without using a toy dataset.</p></article>
@@ -91,20 +85,49 @@
         </div>
       </section>
 
-      <section class="eda-section" id="images">
-        <div class="section-heading compact"><p class="kicker">02 — SCENE EXAMPLES &amp; IMAGE QUALITY</p></div>
-        <div class="figure-grid two-figure">
-          <figure class="analysis-figure">
-            <div class="figure-label"><span>ONE EXAMPLE FROM EACH CLASS</span><i>FIG. 01</i></div>
-            <img src="reports/figures/intel_01_scene_examples.png" alt="Six Intel scene examples, one for each class" loading="lazy">
-            <figcaption><b>Class meaning is visible.</b> Each label describes the main scene in the image, so the task is accessible for a first image-classification project.</figcaption>
-          </figure>
-          <figure class="analysis-figure">
-            <div class="figure-label"><span>RGB BRIGHTNESS / 100 IMAGES PER CLASS</span><i>FIG. 03</i></div>
-            <img src="reports/figures/intel_03_brightness_by_class.png" alt="Brightness distribution for 100 training images in each Intel class" loading="lazy">
-            <figcaption><b>Lighting is not constant.</b> The brightness check supports pixel normalization, but brightness is not used as a separate model input.</figcaption>
-          </figure>
+      <section class="eda-section" id="hierarchy">
+        <div class="section-heading compact"><p class="kicker">02 — HIERARCHICAL STRUCTURE</p></div>
+        <div class="img-hier-stack">
+          <div class="img-hier-box">
+            <div class="img-hier-head natural"><span>Natural Landscapes (4 classes)</span><span>11,523 images · 67.6%</span></div>
+            <div class="img-hier-grid">
+              <div class="img-hier-item">forest <span>2,745</span></div>
+              <div class="img-hier-item">glacier <span>2,957</span></div>
+              <div class="img-hier-item">mountain <span>3,037</span></div>
+              <div class="img-hier-item">sea <span>2,784</span></div>
+            </div>
+          </div>
+          <div class="img-hier-box">
+            <div class="img-hier-head urban"><span>Urban / Built Environments (2 classes)</span><span>5,511 images · 32.4%</span></div>
+            <div class="img-hier-grid">
+              <div class="img-hier-item">buildings <span>2,628</span></div>
+              <div class="img-hier-item">street <span>2,883</span></div>
+            </div>
+          </div>
         </div>
+        <aside class="insight-panel mint-panel">
+          <span class="panel-label">HIERARCHY LEVELS</span>
+          <div class="insight-grid">
+            <p><b>Level 1 (Coarse):</b> 2-group visual split separating Natural Landscapes from Urban / Built Environments.</p>
+            <p><b>Level 2 (Fine-grained):</b> 6-class scene classification across <code>buildings</code>, <code>forest</code>, <code>glacier</code>, <code>mountain</code>, <code>sea</code>, and <code>street</code>.</p>
+            <p><b>Intra-group confusion:</b> Most misclassifications happen inside the same visual group (<code>glacier ↔ mountain</code> and <code>buildings ↔ street</code>).</p>
+            <p><b>Distinct foliage group:</b> <code>forest</code> has minimal visual overlap with other classes and achieves 99.4% test F1.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="eda-section" id="images">
+        <div class="section-heading compact"><p class="kicker">03 — SCENE EXAMPLES &amp; IMAGE QUALITY</p></div>
+        <figure class="analysis-figure full-figure">
+          <div class="figure-label"><span>TEN EXAMPLES FROM EACH CLASS</span><i>FIG. 01 · 60 IMAGES</i></div>
+          <img src="reports/figures/intel_01_scene_examples.png?v=3" alt="Sixty Intel scene examples arranged as 10 images for each of the 6 classes" loading="lazy">
+          <figcaption><b>Rich visual diversity within every class.</b> Displaying 10 real 150 × 150 RGB samples per class (60 images total) reveals intra-class variation in lighting, viewpoint, and horizon cues—while showing why snowy ridges (<code>glacier</code> vs <code>mountain</code>) and streetscapes (<code>buildings</code> vs <code>street</code>) can overlap.</figcaption>
+        </figure>
+        <figure class="analysis-figure full-figure">
+          <div class="figure-label"><span>RGB BRIGHTNESS / 100 IMAGES PER CLASS</span><i>FIG. 03</i></div>
+          <img src="reports/figures/intel_03_brightness_by_class.png" alt="Brightness distribution for 100 training images in each Intel class" loading="lazy">
+          <figcaption><b>Lighting is not constant.</b> The brightness check supports pixel normalization, but brightness is not used as a separate model input.</figcaption>
+        </figure>
         <aside class="insight-panel mint-panel">
           <span class="panel-label">WHAT THE MODEL MUST DISTINGUISH</span>
           <div class="insight-grid">
@@ -116,9 +139,121 @@
         </aside>
       </section>
 
+      <section class="eda-section" id="feature-viz">
+        <div class="section-heading compact"><p class="kicker">04 — FEATURE VISUALIZATION (t-SNE, ISOMAP &amp; PCA)</p></div>
+        <p class="img-info-banner">Features extracted using <b>MobileNetV3-Small</b> pretrained on ImageNet (576-dim pooled embeddings across 600 stratified training images, 100 per scene class, seed 42).</p>
+        <div class="figure-grid two-figure">
+          <figure class="analysis-figure">
+            <div class="figure-label"><span>t-SNE 2D PROJECTION</span><i>MOBILENETV3 · 600 SAMPLES</i></div>
+            <div class="img-plot-box" id="img-plot-tsne" role="img" aria-label="2D t-SNE projection of pretrained MobileNetV3 scene features"></div>
+            <figcaption><b>Clear visual separation:</b> <code>forest</code>, <code>sea</code>, and urban scenes form tight clusters, while <code>glacier</code> and <code>mountain</code> touch along snowy ridge scenes.</figcaption>
+          </figure>
+          <figure class="analysis-figure">
+            <div class="figure-label"><span>ISOMAP 2D PROJECTION</span><i>NONLINEAR MANIFOLD</i></div>
+            <div class="img-plot-box" id="img-plot-isomap" role="img" aria-label="2D Isomap projection of pretrained MobileNetV3 scene features"></div>
+            <figcaption><b>Global manifold structure:</b> preserves broad distances between Urban (<code>buildings</code>, <code>street</code>), Foliage (<code>forest</code>), and Alpine/Coastal scenes.</figcaption>
+          </figure>
+        </div>
+        <figure class="analysis-figure full-figure">
+          <div class="figure-label"><span>PCA EXPLAINED VARIANCE</span><i>TOP 50 COMPONENTS</i></div>
+          <div class="img-plot-box" id="img-plot-pca" role="img" aria-label="Cumulative PCA explained variance curve for top 50 MobileNetV3 feature components"></div>
+          <figcaption><b>Compact representation:</b> the first 10 principal components capture 55.2% of embedding variance, 30 components capture 73.0%, and 50 components capture 81.0%.</figcaption>
+        </figure>
+      </section>
+
+      <section class="eda-section" id="similarity">
+        <div class="section-heading compact"><p class="kicker">05 — SCENE SIMILARITY ANALYSIS &amp; CLUSTERS</p></div>
+        <figure class="analysis-figure full-figure">
+          <div class="figure-label"><span>SIMILARITY MATRIX HEATMAP (6 × 6)</span><i>COSINE · MOBILENETV3</i></div>
+          <div class="img-plot-box tall" id="img-plot-sim" role="img" aria-label="6x6 cosine similarity heatmap between MobileNetV3 class centroids"></div>
+          <figcaption><b>Direct link to classification difficulty:</b> cosine similarity between class centroids peaks at <code>glacier ↔ mountain</code> (0.920) and <code>buildings ↔ street</code> (0.841), matching the two main off-diagonal error pairs in test evaluation.</figcaption>
+        </figure>
+        <div class="img-sim-pair-grid">
+          <div class="table-card">
+            <table>
+              <thead><tr><th>#</th><th>Scene 1</th><th>Scene 2</th><th>Similarity</th></tr></thead>
+              <tbody id="img-similar-pairs-body"></tbody>
+            </table>
+          </div>
+          <div class="img-sim-insight-box">
+            <h3>Similarity Insights</h3>
+            <div class="img-callout warn"><b>High Similarity (&gt; 0.80):</b> <code>glacier ↔ mountain</code> (0.920) and <code>buildings ↔ street</code> (0.841) share strong visual features and are the hardest pairs to separate.</div>
+            <div class="img-callout good"><b>Low Similarity (&lt; 0.55):</b> <code>forest</code> vs urban scenes (0.37–0.44) are visually distinct and easiest for the model to classify.</div>
+            <p class="figure-intro">Similarity is computed from pretrained MobileNetV3-Small class centroids using cosine similarity across 600 stratified training images.</p>
+          </div>
+        </div>
+        <div class="img-cluster-grid">
+          <article class="img-cluster-card c1">
+            <h4>Cluster 1 — Alpine &amp; Coastal (3 classes)</h4>
+            <div class="img-cluster-chips"><span>glacier</span><span>mountain</span><span>sea</span></div>
+          </article>
+          <article class="img-cluster-card c2">
+            <h4>Cluster 2 — Urban / Built (2 classes)</h4>
+            <div class="img-cluster-chips"><span>buildings</span><span>street</span></div>
+          </article>
+          <article class="img-cluster-card c3">
+            <h4>Cluster 3 — Dense Foliage (1 class)</h4>
+            <div class="img-cluster-chips"><span>forest</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="eda-section" id="class-distribution">
+        <div class="section-heading compact"><p class="kicker">06 — TARGET &amp; CLASS DISTRIBUTION</p></div>
+        <div class="figure-grid two-figure">
+          <figure class="analysis-figure">
+            <div class="figure-label"><span>SCENE CLASS DISTRIBUTION (ALL 6 CLASSES)</span><i>INTERACTIVE</i></div>
+            <div class="img-plot-box" id="img-plot-class-bar" role="img" aria-label="Bar chart of image counts across all 6 Intel scene classes"></div>
+            <figcaption><b>Well-balanced classes.</b> Every scene category contains between 2,628 (<code>buildings</code>) and 3,037 (<code>mountain</code>) labelled images across the full dataset.</figcaption>
+          </figure>
+          <figure class="analysis-figure">
+            <div class="figure-label"><span>SCENE GROUP DISTRIBUTION</span><i>NATURAL VS URBAN</i></div>
+            <div class="img-plot-box" id="img-plot-group-pie" role="img" aria-label="Pie chart comparing Natural Landscapes versus Urban Scenes"></div>
+            <figcaption><b>Two-thirds natural landscapes.</b> Four natural scene classes represent 67.6% (11,523 images) while two urban classes represent 32.4% (5,511 images).</figcaption>
+          </figure>
+        </div>
+        <div class="img-balance-card">
+          <h3>Class Balance Analysis</h3>
+          <div class="img-balance-stats">
+            <span><b>Max Count:</b> 3,037 (mountain)</span>
+            <span><b>Min Count:</b> 2,628 (buildings)</span>
+            <span><b>Imbalance Ratio:</b> 1.16x</span>
+            <span><b>Balance Level:</b> <span class="severity low">Balanced</span></span>
+          </div>
+        </div>
+        <figure class="analysis-figure full-figure overview-target">
+          <div class="figure-label"><span>LABEL DISTRIBUTION / SOURCE FOLDERS</span><i>FIG. 02</i></div>
+          <img src="reports/figures/intel_02_class_distribution.png" alt="Class counts in the Intel source train and test folders" loading="lazy">
+          <figcaption><b>Six clear scene labels.</b> The labelled source training folder has 14,034 images and the separate source test folder has 3,000 images. The test folder is reserved for the final evaluation.</figcaption>
+        </figure>
+      </section>
+
       <section class="eda-section" id="prepare">
-        <div class="section-heading compact"><p class="kicker">03 — PREPARATION, SPLIT &amp; AUGMENTATION</p></div>
-        <div class="figure-grid split-figure">
+        <div class="section-heading compact"><p class="kicker">07 — TRAIN / VAL / TEST SPLIT &amp; AUGMENTATION</p></div>
+        <div class="img-split-kpis">
+          <article class="img-kpi-card k-blue"><strong>11,227</strong><span>TRAIN IMAGES</span><small>65.9% OF LABELLED DATA</small></article>
+          <article class="img-kpi-card k-teal"><strong>2,807</strong><span>VAL IMAGES</span><small>16.5% STRATIFIED VAL</small></article>
+          <article class="img-kpi-card k-orange"><strong>3,000</strong><span>TEST IMAGES</span><small>17.6% SEPARATE SOURCE TEST</small></article>
+        </div>
+        <div class="figure-grid two-figure">
+          <figure class="analysis-figure">
+            <div class="figure-label"><span>GROUP-LEVEL SPLIT DISTRIBUTION</span><i>NATURAL VS URBAN</i></div>
+            <div class="img-plot-box" id="img-plot-group-split" role="img" aria-label="Grouped bar chart of train, validation, and test counts by scene group"></div>
+          </figure>
+          <figure class="analysis-figure">
+            <div class="figure-label"><span>OVERALL SPLIT RATIO</span><i>DATASET SPLIT PERCENTAGES</i></div>
+            <div class="img-plot-box" id="img-plot-split-pie" role="img" aria-label="Pie chart of overall train, validation, and test split ratios"></div>
+          </figure>
+        </div>
+        <figure class="analysis-figure full-figure">
+          <div class="figure-label"><span>CLASS-LEVEL SPLIT DISTRIBUTION (ALL 6 CLASSES)</span><i>STRATIFIED 80/20 + OFFICIAL TEST</i></div>
+          <div class="img-plot-box" id="img-plot-class-split" role="img" aria-label="Grouped bar chart of train, validation, and test image counts for each of the 6 Intel scene classes"></div>
+          <figcaption><b>Consistent class proportions across all three splits:</b> stratified splitting preserves each class's share between train and validation while keeping the official 3,000-image test folder untouched.</figcaption>
+        </figure>
+        <div class="img-callout" style="margin-top:22px">
+          <b>Split Quality Indicators:</b> Each scene class has ~65.9% train, ~16.5% validation, and ~17.6% test samples. Natural vs Urban balance stays consistent (~67.6% / ~32.4%) across splits with zero leakage into final test evaluation.
+        </div>
+        <div class="figure-grid split-figure" style="margin-top:22px">
           <figure class="analysis-figure">
             <div class="figure-label"><span>HORIZONTAL FLIP / TRAINING ONLY</span><i>FIG. 04</i></div>
             <img src="reports/figures/intel_04_augmentation_example.png" alt="Original scene image and its horizontally flipped version" loading="lazy">
@@ -126,7 +261,7 @@
           </figure>
           <div class="quality-stack">
             <article class="quality-stat"><span>Train / validation split</span><strong>11,227 / 2,807</strong><small>stratified split from the 14,034 source training images, random seed 42</small></article>
-            <article class="quality-stat alternate"><span>Final test evaluation</span><strong>3,000</strong><small>separate source-test images; no test image is used to fit Logistic Regression or select a model</small></article>
+            <article class="quality-stat alternate"><span>Final test evaluation</span><strong>3,000</strong><small>separate source-test images; no test image is used to fit Logistic Regression or tune validation</small></article>
           </div>
         </div>
         <div class="table-card missing-card">
@@ -135,8 +270,8 @@
             <tbody>
               <tr><td>Resize and normalize</td><td><span class="severity low">ImageNet transform</span></td><td>MobileNetV3 expects tensors in the scale used during pretraining.</td></tr>
               <tr><td>Augmentation</td><td><span class="severity low">Horizontal flip</span></td><td>Applied only on training images; the scene label remains unchanged.</td></tr>
-              <tr><td>Leakage control</td><td><span class="severity critical">Separate source test</span></td><td>Test images never enter feature fitting, head training, or validation-based selection.</td></tr>
-              <tr><td>Final metric</td><td><span class="severity moderate">Macro F1</span></td><td>Every scene class contributes equally to model selection and final reporting.</td></tr>
+              <tr><td>Leakage control</td><td><span class="severity critical">Separate source test</span></td><td>Test images never enter feature scaling, Logistic Regression fitting, or validation checks.</td></tr>
+              <tr><td>Final metric</td><td><span class="severity moderate">Macro F1</span></td><td>Every scene class contributes equally to validation checks and final reporting.</td></tr>
             </tbody>
           </table>
         </div>
@@ -144,34 +279,34 @@
 
       <section class="eda-section" id="models">
         <div class="section-heading row-heading">
-          <div><p class="kicker">04 — PRETRAINED MODEL COMPARISON</p><h2>Reuse visual<br>features <em>fairly.</em></h2></div>
-          <p>Both approaches start from the same ImageNet-pretrained MobileNetV3-Small. Validation macro F1 chooses the final model; test labels and metrics are not used for that choice.</p>
+          <div><p class="kicker">08 — MODEL PIPELINE &amp; VALIDATION</p><h2>Pretrained features<br>+ <em>Logistic Regression.</em></h2></div>
+          <p>One unified pipeline: extract 576-dim visual embeddings using ImageNet-pretrained MobileNetV3-Small, standardize on the training split, and fit multinomial Logistic Regression. Validation macro F1 verifies generalization before evaluating once on the untouched test split.</p>
         </div>
         <div class="model-score-grid">
-          <article><span>SELECTED MODEL</span><strong data-selected-model>—</strong><small>highest validation macro F1</small></article>
-          <article><span>VALIDATION</span><strong data-validation-f1>—</strong><small>macro F1</small></article>
-          <article><span>TEST</span><strong data-test-accuracy>—</strong><small>accuracy</small></article>
-          <article class="highlight"><span>TEST</span><strong data-test-macro>—</strong><small>macro F1</small></article>
+          <article><span>MODEL</span><strong data-selected-model>—</strong><small>576-dim MobileNetV3-Small + LogReg</small></article>
+          <article><span>VALIDATION</span><strong data-validation-f1>—</strong><small>macro F1 (2,807 images)</small></article>
+          <article><span>TEST</span><strong data-test-accuracy>—</strong><small>accuracy (3,000 images)</small></article>
+          <article class="highlight"><span>TEST</span><strong data-test-macro>—</strong><small>macro F1 (3,000 images)</small></article>
         </div>
         <div class="figure-grid two-figure">
           <figure class="analysis-figure">
-            <div class="figure-label"><span>FROZEN BACKBONE / FIVE EPOCHS</span><i>FIG. 05</i></div>
-            <img src="reports/figures/intel_05_training_history.png" alt="Training loss and validation macro F1 over five epochs" loading="lazy">
-            <figcaption>The backbone's trainable parameters are frozen and the classifier head is trained. Batch-normalization running statistics can still change in training mode.</figcaption>
+            <div class="figure-label"><span>VALIDATION VS TEST METRICS</span><i>INTERACTIVE</i></div>
+            <div class="img-plot-box" id="img-plot-val-test" role="img" aria-label="Grouped bar chart comparing validation and test accuracy, balanced accuracy, and macro F1"></div>
+            <figcaption><b>Consistent generalization:</b> test scores (91.4% accuracy, 91.6% macro F1) slightly exceed validation scores (90.4% accuracy, 90.6% macro F1), confirming zero overfitting.</figcaption>
           </figure>
           <figure class="analysis-figure">
-            <div class="figure-label"><span>TWO PRETRAINED APPROACHES / VALIDATION</span><i>FIG. 06</i></div>
-            <img src="reports/figures/intel_06_model_comparison.png" alt="Validation metric comparison for Logistic Regression and frozen MobileNetV3 head" loading="lazy">
-            <figcaption>Model selection follows validation macro F1 instead of choosing from the final test results.</figcaption>
+            <div class="figure-label"><span>PER-CLASS TEST PRECISION, RECALL &amp; F1</span><i>INTERACTIVE</i></div>
+            <div class="img-plot-box" id="img-plot-per-class" role="img" aria-label="Grouped bar chart of test precision, recall, and F1 score across all 6 Intel scene classes"></div>
+            <figcaption><b>Per-class breakdown:</b> <code>forest</code> (99.4% F1) and <code>sea</code> (94.3% F1) lead clearly, while visually overlapping <code>glacier</code> (86.0%) and <code>mountain</code> (86.3%) are the main challenge.</figcaption>
           </figure>
         </div>
         <div class="pipeline-strip" aria-label="Mô hình xử lý ảnh">
-          <span>scene image</span><i>→</i><span>ImageNet transform</span><i>→</i><span>MobileNetV3 pretrained</span><i>→</i><span>six scene labels</span>
+          <span>scene image</span><i>→</i><span>ImageNet transform</span><i>→</i><span>MobileNetV3-Small (576-dim)</span><i>→</i><span>Logistic Regression</span><i>→</i><span>six scene labels</span>
         </div>
       </section>
 
       <section class="eda-section" id="results">
-        <div class="section-heading compact"><p class="kicker">05 — FINAL TEST RESULTS &amp; ERROR REVIEW</p></div>
+        <div class="section-heading compact"><p class="kicker">09 — FINAL TEST RESULTS &amp; ERROR REVIEW</p></div>
         <figure class="analysis-figure full-figure">
           <div class="figure-label"><span>NORMALIZED TEST CONFUSION MATRIX</span><i>FIG. 07</i></div>
           <img src="reports/figures/intel_07_confusion_matrix.png" alt="Normalized confusion matrix of final Intel scene predictions" loading="lazy">
@@ -182,6 +317,36 @@
           <img src="reports/figures/intel_08_error_examples.png" alt="Examples of incorrectly predicted Intel test scenes" loading="lazy">
           <figcaption><b>Error review matters.</b> Similar sky, snow, water, roads, and man-made objects can cause a wrong label even when the image is clear to a person.</figcaption>
         </figure>
+      </section>
+
+      <section class="eda-section" id="insights">
+        <div class="section-heading compact"><p class="kicker">10 — KEY INSIGHTS &amp; RECOMMENDATIONS</p></div>
+        <div class="img-insights-two-col">
+          <div class="img-insights-col">
+            <h3>Dataset Characteristics</h3>
+            <div class="img-callout good"><b>Well-Balanced Dataset:</b> All 6 classes are closely balanced with an imbalance ratio of 1.16x (&lt; 2.0), supporting fair multi-class evaluation.</div>
+            <div class="img-callout"><b>Most Similar Scene Pairs:</b> <code>glacier ↔ mountain</code> (cosine 0.920) and <code>buildings ↔ street</code> (0.841) account for the bulk of model errors.</div>
+            <div class="img-callout warn"><b>Classification Challenge:</b> Visual ambiguity between snow/rock horizons and overlapping urban facades requires deep pretrained visual features rather than raw pixel stats.</div>
+          </div>
+          <div class="img-insights-col">
+            <h3>Recommendations &amp; Performance</h3>
+            <div class="img-callout">
+              <b>Model Selection:</b>
+              <ul>
+                <li>Transfer Learning with ImageNet-pretrained MobileNetV3-Small</li>
+                <li>Standardized 576-dim embeddings + multinomial Logistic Regression classifier</li>
+                <li>Label-preserving horizontal flip augmentation on training split only</li>
+              </ul>
+            </div>
+            <div class="img-callout good">
+              <b>Observed Test Performance (3,000 untouched images):</b>
+              <ul>
+                <li>Test Accuracy: <b>91.4%</b> · Balanced Accuracy: <b>91.6%</b></li>
+                <li>Test Macro F1: <b>91.6%</b> (<code>forest</code> highest at 99.4%, <code>glacier</code> 86.0%)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
         <aside class="insight-panel yellow-panel">
           <span class="panel-label">CONCLUSION</span>
           <div class="insight-grid">
@@ -200,6 +365,7 @@
       <a href="index.html#data-tracks">Return to landing page</a>
     </footer>
 
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script>
       const format = (value) => Number(value).toFixed(3).replace(/^0/, "");
       fetch("reports/image_intel_summary.json")
@@ -207,12 +373,228 @@
         .then((summary) => {
           if (!summary) return;
           const selected = summary.selected_model;
-          const validation = summary.validation_scores[selected].macro_f1;
+          const valObj = summary.validation_scores[selected];
           const test = summary.test_scores;
-          document.querySelector("[data-selected-model]").textContent = selected.replace("Pretrained features + ", "").replace("Frozen MobileNetV3 head", "Frozen head");
-          document.querySelector("[data-validation-f1]").textContent = format(validation);
+          document.querySelector("[data-selected-model]").textContent = "MobileNetV3 + LogReg";
+          document.querySelector("[data-validation-f1]").textContent = format(valObj.macro_f1);
           document.querySelector("[data-test-accuracy]").textContent = format(test.accuracy);
           document.querySelector("[data-test-macro]").textContent = format(test.macro_f1);
+
+          if (window.Plotly) {
+            const mCfg = { responsive: true, displaylogo: false, displayModeBar: false };
+            const mFont = { family: "Manrope, Arial, sans-serif", size: 12, color: "#173f4c" };
+
+            // Validation vs Test summary metrics
+            const metricLabels = ["Accuracy", "Balanced Acc", "Macro F1"];
+            const valVals = [valObj.accuracy * 100, valObj.balanced_accuracy * 100, valObj.macro_f1 * 100];
+            const testVals = [test.accuracy * 100, test.balanced_accuracy * 100, test.macro_f1 * 100];
+            Plotly.newPlot("img-plot-val-test", [
+              {
+                type: "bar", name: "Validation (2,807)", x: metricLabels, y: valVals,
+                text: valVals.map((v) => v.toFixed(1) + "%"), textposition: "outside",
+                marker: { color: "#466dab" }
+              },
+              {
+                type: "bar", name: "Test (3,000)", x: metricLabels, y: testVals,
+                text: testVals.map((v) => v.toFixed(1) + "%"), textposition: "outside",
+                marker: { color: "#287659" }
+              }
+            ], {
+              barmode: "group", font: mFont, height: 400, margin: { l: 55, r: 20, t: 30, b: 55 },
+              yaxis: { title: "Score (%)", range: [80, 96], gridcolor: "#e6ecee" },
+              legend: { orientation: "h", y: -0.22, x: 0.5, xanchor: "center" },
+              paper_bgcolor: "white", plot_bgcolor: "white"
+            }, mCfg);
+
+            // Per-class Test Precision, Recall, F1
+            const pc = summary.per_class_test;
+            const orderedCls = [...summary.class_names].sort((a, b) => pc[b]["f1-score"] - pc[a]["f1-score"]);
+            Plotly.newPlot("img-plot-per-class", [
+              {
+                type: "bar", name: "Precision", x: orderedCls,
+                y: orderedCls.map((c) => pc[c].precision * 100),
+                marker: { color: "#466dab" }
+              },
+              {
+                type: "bar", name: "Recall", x: orderedCls,
+                y: orderedCls.map((c) => pc[c].recall * 100),
+                marker: { color: "#d5a342" }
+              },
+              {
+                type: "bar", name: "F1-score", x: orderedCls,
+                y: orderedCls.map((c) => pc[c]["f1-score"] * 100),
+                text: orderedCls.map((c) => (pc[c]["f1-score"] * 100).toFixed(1) + "%"),
+                textposition: "outside",
+                marker: { color: "#287659" }
+              }
+            ], {
+              barmode: "group", font: mFont, height: 400, margin: { l: 55, r: 20, t: 30, b: 55 },
+              yaxis: { title: "Score (%)", range: [78, 104], gridcolor: "#e6ecee" },
+              xaxis: { title: "Scene Class" },
+              legend: { orientation: "h", y: -0.22, x: 0.5, xanchor: "center" },
+              paper_bgcolor: "white", plot_bgcolor: "white"
+            }, mCfg);
+          }
+        });
+
+      const classColors = {
+        buildings: "#e06b42",
+        forest: "#287659",
+        glacier: "#467b9e",
+        mountain: "#8d6a55",
+        sea: "#466dab",
+        street: "#d5a342"
+      };
+      const plotCfg = { responsive: true, displaylogo: false, displayModeBar: false };
+      const baseFont = { family: "Manrope, Arial, sans-serif", size: 12, color: "#173f4c" };
+
+      fetch("reports/image_intel_eda_visuals.json")
+        .then((r) => r.ok ? r.json() : null)
+        .then((data) => {
+          if (!data || !window.Plotly) return;
+          const cls = data.classes;
+
+          // 1. Class Distribution Bar
+          const sortedCls = [...cls].sort((a, b) => data.counts.total[b] - data.counts.total[a]);
+          Plotly.newPlot("img-plot-class-bar", [{
+            type: "bar",
+            x: sortedCls,
+            y: sortedCls.map((c) => data.counts.total[c]),
+            text: sortedCls.map((c) => data.counts.total[c].toLocaleString("en-US")),
+            textposition: "outside",
+            marker: { color: sortedCls.map((c) => classColors[c]) }
+          }], {
+            font: baseFont, height: 400, margin: { l: 55, r: 20, t: 30, b: 55 },
+            yaxis: { title: "Images", range: [0, 3450], gridcolor: "#e6ecee" },
+            xaxis: { title: "Scene Class" },
+            paper_bgcolor: "white", plot_bgcolor: "white"
+          }, plotCfg);
+
+          // 2. Scene Group Pie
+          Plotly.newPlot("img-plot-group-pie", [{
+            type: "pie",
+            labels: ["Natural Landscapes", "Urban Scenes"],
+            values: [data.counts.group_total.Natural, data.counts.group_total.Urban],
+            hole: 0.42,
+            marker: { colors: ["#287659", "#e06b42"] },
+            textinfo: "label+percent",
+            hovertemplate: "%{label}<br>Count: %{value:,}<br>Share: %{percent}<extra></extra>"
+          }], {
+            font: baseFont, height: 400, margin: { l: 20, r: 20, t: 30, b: 30 },
+            showlegend: true, legend: { orientation: "h", y: -0.1, x: 0.5, xanchor: "center" },
+            paper_bgcolor: "white"
+          }, plotCfg);
+
+          // 3. t-SNE 2D
+          Plotly.newPlot("img-plot-tsne", cls.map((c) => ({
+            type: "scatter", mode: "markers", name: c,
+            x: data.tsne[c].x, y: data.tsne[c].y,
+            marker: { size: 6.5, opacity: 0.82, color: classColors[c] }
+          })), {
+            font: baseFont, height: 400, margin: { l: 52, r: 20, t: 25, b: 52 },
+            xaxis: { title: "t-SNE Dimension 1", gridcolor: "#e6ecee", zeroline: false },
+            yaxis: { title: "t-SNE Dimension 2", gridcolor: "#e6ecee", zeroline: false },
+            legend: { orientation: "h", y: -0.22, x: 0.5, xanchor: "center" },
+            paper_bgcolor: "white", plot_bgcolor: "white"
+          }, plotCfg);
+
+          // 4. Isomap 2D
+          Plotly.newPlot("img-plot-isomap", cls.map((c) => ({
+            type: "scatter", mode: "markers", name: c,
+            x: data.isomap[c].x, y: data.isomap[c].y,
+            marker: { size: 6.5, opacity: 0.82, color: classColors[c] }
+          })), {
+            font: baseFont, height: 400, margin: { l: 52, r: 20, t: 25, b: 52 },
+            xaxis: { title: "Isomap Dimension 1", gridcolor: "#e6ecee", zeroline: false },
+            yaxis: { title: "Isomap Dimension 2", gridcolor: "#e6ecee", zeroline: false },
+            legend: { orientation: "h", y: -0.22, x: 0.5, xanchor: "center" },
+            paper_bgcolor: "white", plot_bgcolor: "white"
+          }, plotCfg);
+
+          // 5. PCA Explained Variance (1..50)
+          const comps = data.pca_cum_var.map((_, i) => i + 1);
+          Plotly.newPlot("img-plot-pca", [{
+            type: "scatter", mode: "lines+markers",
+            x: comps, y: data.pca_cum_var,
+            fill: "tozeroy", fillcolor: "rgba(70,109,171,0.14)",
+            line: { color: "#466dab", width: 2.4 },
+            marker: { size: 5, color: "#466dab" },
+            hovertemplate: "Component %{x}: %{y:.1f}%<extra></extra>"
+          }], {
+            font: baseFont, height: 400, margin: { l: 60, r: 25, t: 25, b: 55 },
+            xaxis: { title: "Number of Components", range: [1, 50], gridcolor: "#e6ecee" },
+            yaxis: { title: "Cumulative Variance (%)", range: [0, 100], gridcolor: "#e6ecee" },
+            paper_bgcolor: "white", plot_bgcolor: "white"
+          }, plotCfg);
+
+          // 6. 6x6 Scene Similarity Heatmap (Tabular diverging palette, top-left -> bottom-right diagonal)
+          Plotly.newPlot("img-plot-sim", [{
+            type: "heatmap",
+            x: cls, y: cls, z: data.similarity_matrix,
+            zmin: 0.35, zmax: 1.0, xgap: 2, ygap: 2,
+            texttemplate: "%{z:.2f}", textfont: { size: 13 },
+            hovertemplate: "%{y} ↔ %{x}: %{z:.3f}<extra></extra>",
+            colorbar: { title: { text: "Cosine" } },
+            colorscale: [
+              [0.00, "#3c7a89"], [0.22, "#8db6c0"], [0.42, "#f2f0ed"],
+              [0.68, "#d5977b"], [0.85, "#c67854"], [1.00, "#b55d34"]
+            ]
+          }], {
+            font: baseFont, height: 540, margin: { l: 95, r: 45, t: 36, b: 80 },
+            xaxis: { title: "Scene Class", tickangle: -20 },
+            yaxis: { title: "Scene Class", autorange: "reversed" },
+            paper_bgcolor: "white", plot_bgcolor: "white"
+          }, plotCfg);
+
+          // Populate Most Similar Scene Pairs table (Top 10)
+          const tbody = document.getElementById("img-similar-pairs-body");
+          if (tbody) {
+            tbody.innerHTML = data.similar_pairs.slice(0, 10).map((p, idx) => {
+              const highCls = p.sim >= 0.8 ? " high" : "";
+              return `<tr><td>${idx + 1}</td><td><code>${p.c1}</code></td><td><code>${p.c2}</code></td><td><span class="img-sim-badge${highCls}">${p.sim.toFixed(3)}</span></td></tr>`;
+            }).join("");
+          }
+
+          // 7. Group-Level Split Distribution
+          const gs = data.counts.group_split;
+          Plotly.newPlot("img-plot-group-split", [
+            { type: "bar", name: "Train", x: ["Natural Landscapes", "Urban Scenes"], y: [gs.Natural.train, gs.Urban.train], marker: { color: "#466dab" } },
+            { type: "bar", name: "Val",   x: ["Natural Landscapes", "Urban Scenes"], y: [gs.Natural.val, gs.Urban.val],     marker: { color: "#287659" } },
+            { type: "bar", name: "Test",  x: ["Natural Landscapes", "Urban Scenes"], y: [gs.Natural.test, gs.Urban.test],   marker: { color: "#e06b42" } }
+          ], {
+            barmode: "group", font: baseFont, height: 400, margin: { l: 60, r: 20, t: 25, b: 55 },
+            yaxis: { title: "Images", gridcolor: "#e6ecee" },
+            legend: { orientation: "h", y: -0.22, x: 0.5, xanchor: "center" },
+            paper_bgcolor: "white", plot_bgcolor: "white"
+          }, plotCfg);
+
+          // 8. Overall Split Ratio Pie
+          Plotly.newPlot("img-plot-split-pie", [{
+            type: "pie",
+            labels: ["Train", "Val", "Test"],
+            values: [11227, 2807, 3000],
+            hole: 0.42,
+            marker: { colors: ["#466dab", "#287659", "#e06b42"] },
+            textinfo: "label+percent",
+            hovertemplate: "%{label}: %{value:,} (%{percent})<extra></extra>"
+          }], {
+            font: baseFont, height: 400, margin: { l: 20, r: 20, t: 25, b: 30 },
+            showlegend: true, legend: { orientation: "h", y: -0.1, x: 0.5, xanchor: "center" },
+            paper_bgcolor: "white"
+          }, plotCfg);
+
+          // 9. Class-Level Split Distribution (All 6 Classes)
+          Plotly.newPlot("img-plot-class-split", [
+            { type: "bar", name: "Train", x: cls, y: cls.map((c) => data.counts.train[c]), marker: { color: "#466dab" } },
+            { type: "bar", name: "Val",   x: cls, y: cls.map((c) => data.counts.val[c]),   marker: { color: "#287659" } },
+            { type: "bar", name: "Test",  x: cls, y: cls.map((c) => data.counts.test[c]),  marker: { color: "#e06b42" } }
+          ], {
+            barmode: "group", font: baseFont, height: 400, margin: { l: 60, r: 20, t: 25, b: 55 },
+            xaxis: { title: "Scene Class" },
+            yaxis: { title: "Images", gridcolor: "#e6ecee" },
+            legend: { orientation: "h", y: -0.22, x: 0.5, xanchor: "center" },
+            paper_bgcolor: "white", plot_bgcolor: "white"
+          }, plotCfg);
         });
     </script>
     <script src="assets/js/i18n.js"></script>

@@ -12,8 +12,6 @@ FIGURES = [
         (2, "class_distribution"),
         (3, "brightness_by_class"),
         (4, "augmentation_example"),
-        (5, "training_history"),
-        (6, "model_comparison"),
         (7, "confusion_matrix"),
         (8, "error_examples"),
     ]
